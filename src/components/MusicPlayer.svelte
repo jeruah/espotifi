@@ -1,23 +1,42 @@
 <script>
   // Persistent player shell. Stays mounted while the main view changes (RF-12).
-  // Controls are inert this round; real Spotify playback arrives next round.
-  // A selected song with an unverified id shows "Pendiente de verificación" and
-  // keeps playback disabled, since there is no track to play yet.
-  let { song = null } = $props();
+  //
+  // This round shows live Spotify metadata for a verified selection (RF-05):
+  // title, artist, album, artwork (when present) and duration. The transport
+  // controls are INERT and DEFERRED: full playback (RF-06..RF-12) needs a
+  // Premium account and an eligible device the owner has not provided, so the
+  // buttons stay disabled with a visible "playback pendiente de autorización"
+  // note. A pending-id selection shows "Pendiente de verificación".
+  import { formatDuration } from '../services/spotify.js';
+
+  let { song = null, metadata = null, loading = false } = $props();
 
   const isPending = $derived(song != null && song.verificationStatus !== 'verified');
-  const canPlay = $derived(song != null && song.verificationStatus === 'verified');
 </script>
 
 <footer class="player" aria-label="Reproductor">
   <div class="now-playing">
-    <!-- Reserve artwork space so the layout holds when no cover is loaded. -->
-    <span class="art" aria-hidden="true"></span>
+    <!-- Reserve artwork space so the layout holds when no cover is loaded.
+         Album art comes from Spotify and is shown with its own attribution. -->
+    <span class="art" aria-hidden={metadata?.artworkUrl ? undefined : 'true'}>
+      {#if metadata?.artworkUrl}
+        <img src={metadata.artworkUrl} alt={`Portada de ${metadata.album}`} />
+      {/if}
+    </span>
+
     <div class="info">
       {#if song}
-        <span class="title">{song.title}</span>
-        <span class="artist">{song.artist}</span>
-        {#if isPending}
+        <span class="title">{metadata?.title ?? song.title}</span>
+        <span class="artist">{metadata?.artist ?? song.artist}</span>
+
+        {#if loading}
+          <span class="note" role="status">Cargando información…</span>
+        {:else if metadata}
+          <span class="meta-line">
+            {metadata.album}{#if metadata.durationMs} · {formatDuration(metadata.durationMs)}{/if}
+          </span>
+          <span class="attribution">Datos y portada vía Spotify</span>
+        {:else if isPending}
           <span class="pending" role="status">Pendiente de verificación</span>
         {/if}
       {:else}
@@ -27,10 +46,14 @@
     </div>
   </div>
 
-  <div class="controls" role="group" aria-label="Controles de reproducción">
-    <button class="control" aria-label="Anterior" disabled={!canPlay}>⏮</button>
-    <button class="control play" aria-label="Pausar" disabled={!canPlay}>⏸</button>
-    <button class="control" aria-label="Siguiente" disabled={!canPlay}>⏭</button>
+  <div class="transport">
+    <div class="controls" role="group" aria-label="Controles de reproducción">
+      <!-- Deferred: no playback endpoints are called this round. -->
+      <button class="control" aria-label="Anterior" disabled>⏮</button>
+      <button class="control play" aria-label="Pausar" disabled>⏸</button>
+      <button class="control" aria-label="Siguiente" disabled>⏭</button>
+    </div>
+    <span class="deferred-note">Reproducción pendiente de autorización</span>
   </div>
 </footer>
 
@@ -60,6 +83,14 @@
     border-radius: 0.35rem;
     background: var(--art-reserve);
     flex: none;
+    overflow: hidden;
+  }
+
+  .art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .info {
@@ -82,8 +113,23 @@
     text-overflow: ellipsis;
   }
 
+  .meta-line {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .attribution {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
   .placeholder {
     color: var(--text-muted);
+  }
+
+  .note {
+    color: var(--text-muted);
+    font-size: 0.75rem;
   }
 
   .pending {
@@ -91,10 +137,17 @@
     font-size: 0.75rem;
   }
 
+  .transport {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    flex: none;
+  }
+
   .controls {
     display: flex;
     gap: 0.4rem;
-    flex: none;
   }
 
   .control {
@@ -116,5 +169,16 @@
   .control:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
+  }
+
+  .deferred-note {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 720px) {
+    .player {
+      flex-wrap: wrap;
+    }
   }
 </style>
