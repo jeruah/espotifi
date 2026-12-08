@@ -1,15 +1,53 @@
-/* Global base styles. Plain CSS only, no styling frameworks (RD-06). */
+/* Global base styles and the shared palette. Plain CSS only (RD-06).
+   The look is a deep Colombian December evening lit by warm farol glow:
+   a dark blue-violet night, candle amber as the accent, with per-collection
+   motifs (dawn for Alborada, farol for Velitas) layered on the home cards. */
 :root {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color-scheme: dark;
+
+  /* Layout */
+  --sidebar-width: 240px;
+
+  /* Night background and surfaces */
+  --bg: #0d1026;
+  --surface: #1b1f3d;
+  --sidebar-bg: #141732;
+  --player-bg: #171a38;
+  --line: #2c315c;
+  --art-reserve: #2a2f55;
+
+  /* Text */
+  --text: #f3f1ff;
+  --text-muted: #a7a9c8;
+  --brand: #ffcf7a;
+
+  /* Candle amber accent and focus ring */
+  --accent: #f0a860;
+  --focus: #ffd27a;
+
+  /* State colors paired with text labels, never color alone */
+  --warn-text: #ffc062;
+  --ok-text: #8fe3a6;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  background: #0f1020;
-  color: #f5f5f7;
+  min-height: 100vh;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, #2a1f4a 0%, transparent 60%),
+    var(--bg);
+  color: var(--text);
+}
+
+h2 {
+  font-size: 1.35rem;
 }

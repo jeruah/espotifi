@@ -1,0 +1,51 @@
+// Collection definitions and membership rules, derived from the runtime catalog.
+// Keeping this out of the components lets a student read the browsing rules in
+// one place (RD-02, RD-07).
+import catalog from './catalog.json';
+
+// The six browsable collections. `id` is stable for navigation and date logic;
+// `label` is the Spanish cultural name shown in the UI (accents kept).
+export const COLLECTIONS = [
+  { id: 'alborada', label: 'La Alborada', occasion: 'Alborada', kind: 'occasion' },
+  { id: 'velitas', label: 'Día de las Velitas', occasion: 'Velitas', kind: 'occasion' },
+  { id: 'nochebuena', label: 'Nochebuena – Niño Dios', occasion: 'Nochebuena', kind: 'occasion' },
+  { id: 'anoviejo', label: 'Año Viejo', occasion: 'Año Viejo', kind: 'occasion' },
+  { id: 'parranda', label: 'Parranda Paisa', kind: 'tag' },
+  { id: 'todo', label: 'Todo Diciembre', kind: 'all' }
+];
+
+// Parranda Paisa is a transversal tag, not an occasion, so its membership is
+// computed by a text heuristic over the editorial characterization.
+// shortcut: exact membership is a pending curator decision; this heuristic
+// (characterization contains "paisa" or "parrander") stands in until then.
+function isParrandaPaisa(song) {
+  const text = song.characterization.toLowerCase();
+  return text.includes('paisa') || text.includes('parrander');
+}
+
+/**
+ * Return the songs for one collection id.
+ * - occasion collections match the `occasion` field.
+ * - Parranda Paisa uses the transversal tag heuristic (may overlap date lists).
+ * - Todo Diciembre is every song once (the catalog already has one row per key).
+ */
+export function songsForCollection(collectionId) {
+  const collection = COLLECTIONS.find((c) => c.id === collectionId);
+  if (!collection) return [];
+
+  if (collection.kind === 'all') {
+    // Dedup by key as a safeguard, though the catalog has 200 distinct keys.
+    const seen = new Set();
+    return catalog.filter((song) => {
+      if (seen.has(song.key)) return false;
+      seen.add(song.key);
+      return true;
+    });
+  }
+
+  if (collection.kind === 'tag') {
+    return catalog.filter(isParrandaPaisa);
+  }
+
+  return catalog.filter((song) => song.occasion === collection.occasion);
+}
