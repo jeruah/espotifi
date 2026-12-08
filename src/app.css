@@ -1,0 +1,15 @@
+/* Global base styles. Plain CSS only, no styling frameworks (RD-06). */
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0f1020;
+  color: #f5f5f7;
+}
