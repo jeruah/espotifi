@@ -1,0 +1,2270 @@
+[
+  {
+    "key": "001",
+    "title": "La pelea con el diablo",
+    "artist": "Octavio Mesa",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": "1Dpf8akMdacQjuvy79zrIo",
+    "verificationStatus": "verified",
+    "searchUrl": null
+  },
+  {
+    "key": "002",
+    "title": "Me voy pa la P. M.",
+    "artist": "Octavio Mesa",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AMe+voy+pa+la+P.+M.+artist%3AOctavio+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "003",
+    "title": "Lo tengo pa’ vos",
+    "artist": "Octavio Mesa",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALo+tengo+pa%E2%80%99+vos+artist%3AOctavio+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "004",
+    "title": "Los limosneros",
+    "artist": "Octavio Mesa",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALos+limosneros+artist%3AOctavio+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "005",
+    "title": "El motociclista",
+    "artist": "Octavio Mesa",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+motociclista+artist%3AOctavio+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "006",
+    "title": "El paraguas",
+    "artist": "Octavio Mesa",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+paraguas+artist%3AOctavio+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "007",
+    "title": "El chofer",
+    "artist": "Octavio Mesa",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+chofer+artist%3AOctavio+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "008",
+    "title": "Los dormilones",
+    "artist": "Octavio Mesa",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALos+dormilones+artist%3AOctavio+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "009",
+    "title": "El bobo Ricardo",
+    "artist": "Octavio Mesa",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+bobo+Ricardo+artist%3AOctavio+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "010",
+    "title": "La pingüina",
+    "artist": "Octavio Mesa",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+ping%C3%BCina+artist%3AOctavio+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "011",
+    "title": "El chisme",
+    "artist": "Octavio Mesa",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+chisme+artist%3AOctavio+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "012",
+    "title": "La vida del goterero",
+    "artist": "Octavio Mesa",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+vida+del+goterero+artist%3AOctavio+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "013",
+    "title": "El analfabeta",
+    "artist": "Joaquín Bedoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+analfabeta+artist%3AJoaqu%C3%ADn+Bedoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "014",
+    "title": "El enredo",
+    "artist": "Joaquín Bedoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+enredo+artist%3AJoaqu%C3%ADn+Bedoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "015",
+    "title": "El corbata gastador",
+    "artist": "Joaquín Bedoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+corbata+gastador+artist%3AJoaqu%C3%ADn+Bedoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "016",
+    "title": "El fiambre de Stella",
+    "artist": "Joaquín Bedoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+fiambre+de+Stella+artist%3AJoaqu%C3%ADn+Bedoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "017",
+    "title": "Llegaron las Putiérrez",
+    "artist": "Joaquín Bedoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALlegaron+las+Puti%C3%A9rrez+artist%3AJoaqu%C3%ADn+Bedoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "018",
+    "title": "Aguardiente pal chofer",
+    "artist": "Joaquín Bedoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AAguardiente+pal+chofer+artist%3AJoaqu%C3%ADn+Bedoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "019",
+    "title": "Se enriqueció el arruinado",
+    "artist": "Gildardo Montoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASe+enriqueci%C3%B3+el+arruinado+artist%3AGildardo+Montoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "020",
+    "title": "Seguro que sí",
+    "artist": "Gildardo Montoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASeguro+que+s%C3%AD+artist%3AGildardo+Montoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "021",
+    "title": "El viejito de 80 y la morena de 15",
+    "artist": "Gildardo Montoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+viejito+de+80+y+la+morena+de+15+artist%3AGildardo+Montoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "022",
+    "title": "Dele por ahí",
+    "artist": "Gildardo Montoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ADele+por+ah%C3%AD+artist%3AGildardo+Montoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "023",
+    "title": "El trovador del valle",
+    "artist": "Gildardo Montoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+trovador+del+valle+artist%3AGildardo+Montoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "024",
+    "title": "El sanitario",
+    "artist": "Los Cantores de Chipuco",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+sanitario+artist%3ALos+Cantores+de+Chipuco&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "025",
+    "title": "El atraco",
+    "artist": "Los Cantores de Chipuco",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+atraco+artist%3ALos+Cantores+de+Chipuco&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "026",
+    "title": "Diciembre",
+    "artist": "Los Cantores de Chipuco",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ADiciembre+artist%3ALos+Cantores+de+Chipuco&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "027",
+    "title": "El marrano",
+    "artist": "Los de Yolombó",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+marrano+artist%3ALos+de+Yolomb%C3%B3&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "028",
+    "title": "El descachalandrado",
+    "artist": "Los Parranderos del Campo",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+descachalandrado+artist%3ALos+Parranderos+del+Campo&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "029",
+    "title": "El negro picante",
+    "artist": "José A. Bedoya",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+negro+picante+artist%3AJos%C3%A9+A.+Bedoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "030",
+    "title": "El perseguido",
+    "artist": "Agustín Bedoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+perseguido+artist%3AAgust%C3%ADn+Bedoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "031",
+    "title": "Corro mucho",
+    "artist": "Agustín Bedoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACorro+mucho+artist%3AAgust%C3%ADn+Bedoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "032",
+    "title": "La encomienda",
+    "artist": "Agustín Bedoya",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+encomienda+artist%3AAgust%C3%ADn+Bedoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "033",
+    "title": "El bebedor",
+    "artist": "Los Alegres Parranderos",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+bebedor+artist%3ALos+Alegres+Parranderos&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "034",
+    "title": "La boquitrompona",
+    "artist": "Bernardo Sánchez",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+boquitrompona+artist%3ABernardo+S%C3%A1nchez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "035",
+    "title": "Don Evelio de remate",
+    "artist": "John Jairo Pérez",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ADon+Evelio+de+remate+artist%3AJohn+Jairo+P%C3%A9rez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "036",
+    "title": "Imelda se reveló",
+    "artist": "John Jairo Pérez",
+    "occasion": "Alborada",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AImelda+se+revel%C3%B3+artist%3AJohn+Jairo+P%C3%A9rez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "037",
+    "title": "El grillo",
+    "artist": "Darío Gómez",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+grillo+artist%3ADar%C3%ADo+G%C3%B3mez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "038",
+    "title": "Dame tu mujer José",
+    "artist": "Los 50 de Joselito",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ADame+tu+mujer+Jos%C3%A9+artist%3ALos+50+de+Joselito&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "039",
+    "title": "Cuerpo cobarde",
+    "artist": "Los 50 de Joselito",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACuerpo+cobarde+artist%3ALos+50+de+Joselito&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "040",
+    "title": "Cariñito",
+    "artist": "Rodolfo Aicardi",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACari%C3%B1ito+artist%3ARodolfo+Aicardi&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "041",
+    "title": "Tormentos",
+    "artist": "Rodolfo Aicardi",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ATormentos+artist%3ARodolfo+Aicardi&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "042",
+    "title": "Adonay",
+    "artist": "Rodolfo Aicardi",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AAdonay+artist%3ARodolfo+Aicardi&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "043",
+    "title": "Daniela",
+    "artist": "Rodolfo Aicardi",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ADaniela+artist%3ARodolfo+Aicardi&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "044",
+    "title": "Boquita de caramelo",
+    "artist": "Rodolfo Aicardi",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ABoquita+de+caramelo+artist%3ARodolfo+Aicardi&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "045",
+    "title": "Loquito por ti",
+    "artist": "Armando Hernández",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALoquito+por+ti+artist%3AArmando+Hern%C3%A1ndez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "046",
+    "title": "Golpe con golpe",
+    "artist": "Pastor López",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AGolpe+con+golpe+artist%3APastor+L%C3%B3pez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "047",
+    "title": "Traicionera",
+    "artist": "Pastor López",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ATraicionera+artist%3APastor+L%C3%B3pez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "048",
+    "title": "Los sabanales",
+    "artist": "Los Corraleros de Majagual",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALos+sabanales+artist%3ALos+Corraleros+de+Majagual&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "049",
+    "title": "La burrita",
+    "artist": "Los Corraleros de Majagual",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+burrita+artist%3ALos+Corraleros+de+Majagual&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "050",
+    "title": "La palma de coco",
+    "artist": "Los Corraleros de Majagual",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+palma+de+coco+artist%3ALos+Corraleros+de+Majagual&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "051",
+    "title": "El hijo de Tuta",
+    "artist": "Lisandro Meza",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+hijo+de+Tuta+artist%3ALisandro+Meza&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "052",
+    "title": "Baracunatana",
+    "artist": "Lisandro Meza",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ABaracunatana+artist%3ALisandro+Meza&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "053",
+    "title": "La bella",
+    "artist": "Lisandro Meza",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+bella+artist%3ALisandro+Meza&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "054",
+    "title": "Ya voy hacia ti",
+    "artist": "Los Melódicos",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AYa+voy+hacia+ti+artist%3ALos+Mel%C3%B3dicos&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "055",
+    "title": "El baile del perrito",
+    "artist": "Wilfrido Vargas",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+baile+del+perrito+artist%3AWilfrido+Vargas&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "056",
+    "title": "El africano",
+    "artist": "Wilfrido Vargas",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+africano+artist%3AWilfrido+Vargas&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "057",
+    "title": "La quiero a morir",
+    "artist": "Sergio Vargas",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+quiero+a+morir+artist%3ASergio+Vargas&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "058",
+    "title": "La dueña del swing",
+    "artist": "Los Hermanos Rosario",
+    "occasion": "Alborada",
+    "tags": [],
+    "characterization": "Fiesta y baile; repertorio de alta energía o humor paisa.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+due%C3%B1a+del+swing+artist%3ALos+Hermanos+Rosario&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "059",
+    "title": "El farol borracho",
+    "artist": "Joaquín Bedoya",
+    "occasion": "Velitas",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+farol+borracho+artist%3AJoaqu%C3%ADn+Bedoya&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "060",
+    "title": "El pesebre",
+    "artist": "Afrosound",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+pesebre+artist%3AAfrosound&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "061",
+    "title": "Sabor navideño",
+    "artist": "Afrosound",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASabor+navide%C3%B1o+artist%3AAfrosound&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "062",
+    "title": "La danza de los mirlos",
+    "artist": "Afrosound",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+danza+de+los+mirlos+artist%3AAfrosound&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "063",
+    "title": "Caliventura",
+    "artist": "Afrosound",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACaliventura+artist%3AAfrosound&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "064",
+    "title": "Lucerito",
+    "artist": "Gabriel Mesa",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALucerito+artist%3AGabriel+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "065",
+    "title": "El mecánico",
+    "artist": "Edmundo Arias",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+mec%C3%A1nico+artist%3AEdmundo+Arias&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "066",
+    "title": "Diciembre azul",
+    "artist": "Edmundo Arias",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ADiciembre+azul+artist%3AEdmundo+Arias&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "067",
+    "title": "Gaita colombiana",
+    "artist": "Edmundo Arias",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AGaita+colombiana+artist%3AEdmundo+Arias&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "068",
+    "title": "Amaneciendo",
+    "artist": "Adolfo Echeverría",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AAmaneciendo+artist%3AAdolfo+Echeverr%C3%ADa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "069",
+    "title": "Las cuatro fiestas",
+    "artist": "Adolfo Echeverría",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALas+cuatro+fiestas+artist%3AAdolfo+Echeverr%C3%ADa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "070",
+    "title": "El pájaro amarillo",
+    "artist": "Los 50 de Joselito",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+p%C3%A1jaro+amarillo+artist%3ALos+50+de+Joselito&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "071",
+    "title": "El pescador de Barú",
+    "artist": "Los Warahuaco",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+pescador+de+Bar%C3%BA+artist%3ALos+Warahuaco&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "072",
+    "title": "El canoero",
+    "artist": "Los Warahuaco",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+canoero+artist%3ALos+Warahuaco&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "073",
+    "title": "Hace un mes",
+    "artist": "Los Corraleros de Majagual",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AHace+un+mes+artist%3ALos+Corraleros+de+Majagual&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "074",
+    "title": "Suéltala pa que se defienda",
+    "artist": "Los Corraleros de Majagual",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASu%C3%A9ltala+pa+que+se+defienda+artist%3ALos+Corraleros+de+Majagual&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "075",
+    "title": "De guayabo en guayabo",
+    "artist": "Los Corraleros de Majagual",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ADe+guayabo+en+guayabo+artist%3ALos+Corraleros+de+Majagual&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "076",
+    "title": "La pollera colorá",
+    "artist": "Los Corraleros de Majagual",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+pollera+color%C3%A1+artist%3ALos+Corraleros+de+Majagual&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "077",
+    "title": "Festival en Guararé",
+    "artist": "Los Corraleros de Majagual",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AFestival+en+Guarar%C3%A9+artist%3ALos+Corraleros+de+Majagual&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "078",
+    "title": "Playas marinas",
+    "artist": "Calixto Ochoa",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3APlayas+marinas+artist%3ACalixto+Ochoa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "079",
+    "title": "El calabacito",
+    "artist": "Calixto Ochoa",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+calabacito+artist%3ACalixto+Ochoa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "080",
+    "title": "Colombia tierra querida",
+    "artist": "Lucho Bermúdez",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AColombia+tierra+querida+artist%3ALucho+Berm%C3%BAdez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "081",
+    "title": "Prende la vela",
+    "artist": "Lucho Bermúdez",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3APrende+la+vela+artist%3ALucho+Berm%C3%BAdez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "082",
+    "title": "Salsipuedes",
+    "artist": "Lucho Bermúdez",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASalsipuedes+artist%3ALucho+Berm%C3%BAdez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "083",
+    "title": "Danza negra",
+    "artist": "Lucho Bermúdez",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ADanza+negra+artist%3ALucho+Berm%C3%BAdez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "084",
+    "title": "San Fernando",
+    "artist": "Lucho Bermúdez",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASan+Fernando+artist%3ALucho+Berm%C3%BAdez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "085",
+    "title": "Carmen de Bolívar",
+    "artist": "Lucho Bermúdez",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACarmen+de+Bol%C3%ADvar+artist%3ALucho+Berm%C3%BAdez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "086",
+    "title": "Ay cosita linda",
+    "artist": "Pacho Galán",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AAy+cosita+linda+artist%3APacho+Gal%C3%A1n&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "087",
+    "title": "El funeral del labrador",
+    "artist": "Pacho Galán",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+funeral+del+labrador+artist%3APacho+Gal%C3%A1n&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "088",
+    "title": "Boquita salá",
+    "artist": "Pacho Galán",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ABoquita+sal%C3%A1+artist%3APacho+Gal%C3%A1n&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "089",
+    "title": "El campanero",
+    "artist": "Aniceto Molina",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+campanero+artist%3AAniceto+Molina&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "090",
+    "title": "La cumbia sampuesana",
+    "artist": "Aniceto Molina",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+cumbia+sampuesana+artist%3AAniceto+Molina&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "091",
+    "title": "La cumbia cienaguera",
+    "artist": "Aniceto Molina",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+cumbia+cienaguera+artist%3AAniceto+Molina&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "092",
+    "title": "La cinta verde",
+    "artist": "Los Teen Agers",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+cinta+verde+artist%3ALos+Teen+Agers&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "093",
+    "title": "Carita de ángel",
+    "artist": "Los Graduados",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACarita+de+%C3%A1ngel+artist%3ALos+Graduados&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "094",
+    "title": "La pelea del siglo",
+    "artist": "Los Graduados",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+pelea+del+siglo+artist%3ALos+Graduados&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "095",
+    "title": "El elevao",
+    "artist": "Los Golden Boys",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+elevao+artist%3ALos+Golden+Boys&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "096",
+    "title": "La piragua",
+    "artist": "Los Golden Boys",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+piragua+artist%3ALos+Golden+Boys&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "097",
+    "title": "Cumbia del amor",
+    "artist": "Lisandro Meza",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACumbia+del+amor+artist%3ALisandro+Meza&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "098",
+    "title": "Entre rejas",
+    "artist": "Lisandro Meza",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEntre+rejas+artist%3ALisandro+Meza&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "099",
+    "title": "Así empezaron papá y mamá",
+    "artist": "Los Hispanos",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AAs%C3%AD+empezaron+pap%C3%A1+y+mam%C3%A1+artist%3ALos+Hispanos&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "100",
+    "title": "Cumbia caletera",
+    "artist": "Billo’s Caracas Boys",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACumbia+caletera+artist%3ABillo%E2%80%99s+Caracas+Boys&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "101",
+    "title": "Palmira señorial",
+    "artist": "Billo’s Caracas Boys",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3APalmira+se%C3%B1orial+artist%3ABillo%E2%80%99s+Caracas+Boys&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "102",
+    "title": "Mi Cali bella",
+    "artist": "Billo’s Caracas Boys",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AMi+Cali+bella+artist%3ABillo%E2%80%99s+Caracas+Boys&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "103",
+    "title": "Santo Domingo",
+    "artist": "Los Cumbiamberos de Pacheco",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASanto+Domingo+artist%3ALos+Cumbiamberos+de+Pacheco&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "104",
+    "title": "Se me perdió la cadenita",
+    "artist": "La Sonora Dinamita",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASe+me+perdi%C3%B3+la+cadenita+artist%3ALa+Sonora+Dinamita&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "105",
+    "title": "El viejo del sombrerón",
+    "artist": "La Sonora Dinamita",
+    "occasion": "Velitas",
+    "tags": [],
+    "characterization": "Encuentro de barrio y familia; tradición tropical o instrumental.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+viejo+del+sombrer%C3%B3n+artist%3ALa+Sonora+Dinamita&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "106",
+    "title": "Feliz Nochebuena",
+    "artist": "Rodolfo Aicardi",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AFeliz+Nochebuena+artist%3ARodolfo+Aicardi&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "107",
+    "title": "Cantares de Navidad",
+    "artist": "Rodolfo Aicardi",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACantares+de+Navidad+artist%3ARodolfo+Aicardi&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "108",
+    "title": "Se va la vida",
+    "artist": "Rodolfo Aicardi",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASe+va+la+vida+artist%3ARodolfo+Aicardi&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "109",
+    "title": "Tabaco y ron",
+    "artist": "Rodolfo Aicardi",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ATabaco+y+ron+artist%3ARodolfo+Aicardi&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "110",
+    "title": "El hijo ausente",
+    "artist": "Pastor López",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+hijo+ausente+artist%3APastor+L%C3%B3pez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "111",
+    "title": "El ausente",
+    "artist": "Pastor López",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+ausente+artist%3APastor+L%C3%B3pez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "112",
+    "title": "Fue por una cerveza",
+    "artist": "Pastor López",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AFue+por+una+cerveza+artist%3APastor+L%C3%B3pez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "113",
+    "title": "Las caleñas",
+    "artist": "Pastor López",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALas+cale%C3%B1as+artist%3APastor+L%C3%B3pez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "114",
+    "title": "Navidad sin ti",
+    "artist": "Los Bukis",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ANavidad+sin+ti+artist%3ALos+Bukis&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "115",
+    "title": "Mamá, ¿dónde están los juguetes?",
+    "artist": "Los Niños Cantores de Navidad",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Villancico; ambiente familiar y religioso.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AMam%C3%A1%2C+%C2%BFd%C3%B3nde+est%C3%A1n+los+juguetes%3F+artist%3ALos+Ni%C3%B1os+Cantores+de+Navidad&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "116",
+    "title": "Tutaina",
+    "artist": "Los Niños Cantores de Navidad",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Villancico; ambiente familiar y religioso.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ATutaina+artist%3ALos+Ni%C3%B1os+Cantores+de+Navidad&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "117",
+    "title": "Los peces en el río",
+    "artist": "Los Niños Cantores de Navidad",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Villancico; ambiente familiar y religioso.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALos+peces+en+el+r%C3%ADo+artist%3ALos+Ni%C3%B1os+Cantores+de+Navidad&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "118",
+    "title": "Campana sobre campana",
+    "artist": "Los Niños Cantores de Navidad",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Villancico; ambiente familiar y religioso.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACampana+sobre+campana+artist%3ALos+Ni%C3%B1os+Cantores+de+Navidad&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "119",
+    "title": "Noche de paz",
+    "artist": "Los Niños Cantores de Navidad",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Villancico; ambiente familiar y religioso.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ANoche+de+paz+artist%3ALos+Ni%C3%B1os+Cantores+de+Navidad&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "120",
+    "title": "El tamborilero",
+    "artist": "Los Niños Cantores de Navidad",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Villancico; ambiente familiar y religioso.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+tamborilero+artist%3ALos+Ni%C3%B1os+Cantores+de+Navidad&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "121",
+    "title": "Vamos pastores vamos",
+    "artist": "Los Niños Cantores de Navidad",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Villancico; ambiente familiar y religioso.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AVamos+pastores+vamos+artist%3ALos+Ni%C3%B1os+Cantores+de+Navidad&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "122",
+    "title": "A la nanita nana",
+    "artist": "Los Niños Cantores de Navidad",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Villancico; ambiente familiar y religioso.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AA+la+nanita+nana+artist%3ALos+Ni%C3%B1os+Cantores+de+Navidad&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "123",
+    "title": "Antón tiruliruliru",
+    "artist": "Los Niños Cantores de Navidad",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Villancico; ambiente familiar y religioso.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AAnt%C3%B3n+tiruliruliru+artist%3ALos+Ni%C3%B1os+Cantores+de+Navidad&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "124",
+    "title": "Mi burrito sabanero",
+    "artist": "Los Niños Cantores de Navidad",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Villancico; ambiente familiar y religioso.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AMi+burrito+sabanero+artist%3ALos+Ni%C3%B1os+Cantores+de+Navidad&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "125",
+    "title": "Dulce Jesús mío",
+    "artist": "Los Niños Cantores de Navidad",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Villancico; ambiente familiar y religioso.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ADulce+Jes%C3%BAs+m%C3%ADo+artist%3ALos+Ni%C3%B1os+Cantores+de+Navidad&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "126",
+    "title": "Salve reina y madre",
+    "artist": "Los Niños Cantores de Navidad",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Villancico; ambiente familiar y religioso.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASalve+reina+y+madre+artist%3ALos+Ni%C3%B1os+Cantores+de+Navidad&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "127",
+    "title": "Los pastores a Belén",
+    "artist": "Los Niños Cantores de Navidad",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Villancico; ambiente familiar y religioso.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALos+pastores+a+Bel%C3%A9n+artist%3ALos+Ni%C3%B1os+Cantores+de+Navidad&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "128",
+    "title": "La víspera de Año Nuevo",
+    "artist": "Guillermo Buitrago",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+v%C3%ADspera+de+A%C3%B1o+Nuevo+artist%3AGuillermo+Buitrago&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "129",
+    "title": "El ron de vinola",
+    "artist": "Guillermo Buitrago",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+ron+de+vinola+artist%3AGuillermo+Buitrago&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "130",
+    "title": "Grito vagabundo",
+    "artist": "Guillermo Buitrago",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AGrito+vagabundo+artist%3AGuillermo+Buitrago&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "131",
+    "title": "La araña picúa",
+    "artist": "Guillermo Buitrago",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+ara%C3%B1a+pic%C3%BAa+artist%3AGuillermo+Buitrago&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "132",
+    "title": "La piña madura",
+    "artist": "Guillermo Buitrago",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+pi%C3%B1a+madura+artist%3AGuillermo+Buitrago&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "133",
+    "title": "El testamento",
+    "artist": "Guillermo Buitrago",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+testamento+artist%3AGuillermo+Buitrago&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "134",
+    "title": "La mujer que quiere a uno",
+    "artist": "Guillermo Buitrago",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+mujer+que+quiere+a+uno+artist%3AGuillermo+Buitrago&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "135",
+    "title": "Compae Heliodoro",
+    "artist": "Guillermo Buitrago",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACompae+Heliodoro+artist%3AGuillermo+Buitrago&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "136",
+    "title": "Aguinaldo con Billo’s",
+    "artist": "Billo’s Caracas Boys",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AAguinaldo+con+Billo%E2%80%99s+artist%3ABillo%E2%80%99s+Caracas+Boys&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "137",
+    "title": "Lelolay",
+    "artist": "Billo’s Caracas Boys",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALelolay+artist%3ABillo%E2%80%99s+Caracas+Boys&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "138",
+    "title": "Cantares de Navidad",
+    "artist": "Billo’s Caracas Boys",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACantares+de+Navidad+artist%3ABillo%E2%80%99s+Caracas+Boys&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "139",
+    "title": "Navidad que vuelve",
+    "artist": "Billo’s Caracas Boys",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ANavidad+que+vuelve+artist%3ABillo%E2%80%99s+Caracas+Boys&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "140",
+    "title": "Parranda de Navidad",
+    "artist": "Tania",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AParranda+de+Navidad+artist%3ATania&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "141",
+    "title": "Aires de Navidad",
+    "artist": "Héctor Lavoe",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AAires+de+Navidad+artist%3AH%C3%A9ctor+Lavoe&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "142",
+    "title": "Esta Navidad",
+    "artist": "Héctor Lavoe",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEsta+Navidad+artist%3AH%C3%A9ctor+Lavoe&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "143",
+    "title": "La murga",
+    "artist": "Héctor Lavoe",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+murga+artist%3AH%C3%A9ctor+Lavoe&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "144",
+    "title": "Feliz Navidad",
+    "artist": "José Feliciano",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AFeliz+Navidad+artist%3AJos%C3%A9+Feliciano&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "145",
+    "title": "Las cuatro fiestas",
+    "artist": "Diomedes Díaz",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALas+cuatro+fiestas+artist%3ADiomedes+D%C3%ADaz&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "146",
+    "title": "Otro año",
+    "artist": "Los Chiches Vallenatos",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AOtro+a%C3%B1o+artist%3ALos+Chiches+Vallenatos&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "147",
+    "title": "Honda herida",
+    "artist": "Los Vallenato Trio",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AHonda+herida+artist%3ALos+Vallenato+Trio&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "148",
+    "title": "Sin rencores",
+    "artist": "Armando Hernández",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASin+rencores+artist%3AArmando+Hern%C3%A1ndez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "149",
+    "title": "El santo cachón",
+    "artist": "Los Embajadores Vallenatos",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+santo+cach%C3%B3n+artist%3ALos+Embajadores+Vallenatos&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "150",
+    "title": "Corazón resentido",
+    "artist": "Darío Gómez",
+    "occasion": "Nochebuena",
+    "tags": [],
+    "characterization": "Reunión familiar; nostalgia, Navidad o baile tradicional.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACoraz%C3%B3n+resentido+artist%3ADar%C3%ADo+G%C3%B3mez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "151",
+    "title": "El año viejo",
+    "artist": "Tony Camargo",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Ritual de despedida o bienvenida del año.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+a%C3%B1o+viejo+artist%3ATony+Camargo&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "152",
+    "title": "Faltan cinco pa’ las doce",
+    "artist": "Néstor Zavarce",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Ritual de despedida o bienvenida del año.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AFaltan+cinco+pa%E2%80%99+las+doce+artist%3AN%C3%A9stor+Zavarce&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "153",
+    "title": "Cinco pa’ las doce",
+    "artist": "Aníbal Velásquez",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Ritual de despedida o bienvenida del año.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACinco+pa%E2%80%99+las+doce+artist%3AAn%C3%ADbal+Vel%C3%A1squez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "154",
+    "title": "Mambo loco",
+    "artist": "Aníbal Velásquez",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AMambo+loco+artist%3AAn%C3%ADbal+Vel%C3%A1squez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "155",
+    "title": "La brujita",
+    "artist": "Aníbal Velásquez",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+brujita+artist%3AAn%C3%ADbal+Vel%C3%A1squez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "156",
+    "title": "Carruseles",
+    "artist": "Aníbal Velásquez",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACarruseles+artist%3AAn%C3%ADbal+Vel%C3%A1squez&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "157",
+    "title": "Feliz año",
+    "artist": "Octavio Mesa",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Ritual de despedida o bienvenida del año.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AFeliz+a%C3%B1o+artist%3AOctavio+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "158",
+    "title": "Lamento del borracho",
+    "artist": "Octavio Mesa",
+    "occasion": "Año Viejo",
+    "tags": [
+      "Parranda Paisa"
+    ],
+    "characterization": "Parranda paisa; humor y celebración popular.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALamento+del+borracho+artist%3AOctavio+Mesa&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "159",
+    "title": "Ritmo de Año Nuevo",
+    "artist": "Conjunto Nicolás Muñoz",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Ritual de despedida o bienvenida del año.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ARitmo+de+A%C3%B1o+Nuevo+artist%3AConjunto+Nicol%C3%A1s+Mu%C3%B1oz&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "160",
+    "title": "Besito de Año Nuevo",
+    "artist": "Los Inquilinos de Mario",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Ritual de despedida o bienvenida del año.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ABesito+de+A%C3%B1o+Nuevo+artist%3ALos+Inquilinos+de+Mario&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "161",
+    "title": "Ron pa’ todo el mundo",
+    "artist": "Joe Arroyo",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ARon+pa%E2%80%99+todo+el+mundo+artist%3AJoe+Arroyo&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "162",
+    "title": "Rebelión",
+    "artist": "Joe Arroyo",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ARebeli%C3%B3n+artist%3AJoe+Arroyo&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "163",
+    "title": "En Barranquilla me quedo",
+    "artist": "Joe Arroyo",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEn+Barranquilla+me+quedo+artist%3AJoe+Arroyo&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "164",
+    "title": "La noche",
+    "artist": "Joe Arroyo",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+noche+artist%3AJoe+Arroyo&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "165",
+    "title": "Tania",
+    "artist": "Joe Arroyo",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ATania+artist%3AJoe+Arroyo&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "166",
+    "title": "El caminante",
+    "artist": "Joe Arroyo",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+caminante+artist%3AJoe+Arroyo&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "167",
+    "title": "A mi Dios todo le debo",
+    "artist": "Joe Arroyo",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AA+mi+Dios+todo+le+debo+artist%3AJoe+Arroyo&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "168",
+    "title": "El preso",
+    "artist": "Fruko y sus Tesos",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+preso+artist%3AFruko+y+sus+Tesos&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "169",
+    "title": "El caminante",
+    "artist": "Fruko y sus Tesos",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+caminante+artist%3AFruko+y+sus+Tesos&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "170",
+    "title": "Los charcos",
+    "artist": "Fruko y sus Tesos",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALos+charcos+artist%3AFruko+y+sus+Tesos&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "171",
+    "title": "El ausente",
+    "artist": "Fruko y sus Tesos",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+ausente+artist%3AFruko+y+sus+Tesos&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "172",
+    "title": "Patrona de los reclusos",
+    "artist": "The Latin Brothers",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3APatrona+de+los+reclusos+artist%3AThe+Latin+Brothers&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "173",
+    "title": "Sobre las olas",
+    "artist": "The Latin Brothers",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASobre+las+olas+artist%3AThe+Latin+Brothers&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "174",
+    "title": "Las caleñas son como las flores",
+    "artist": "The Latin Brothers",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALas+cale%C3%B1as+son+como+las+flores+artist%3AThe+Latin+Brothers&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "175",
+    "title": "Buscándote",
+    "artist": "The Latin Brothers",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ABusc%C3%A1ndote+artist%3AThe+Latin+Brothers&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "176",
+    "title": "Dime qué pasó",
+    "artist": "The Latin Brothers",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ADime+qu%C3%A9+pas%C3%B3+artist%3AThe+Latin+Brothers&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "177",
+    "title": "Cali pachanguero",
+    "artist": "Grupo Niche",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACali+pachanguero+artist%3AGrupo+Niche&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "178",
+    "title": "Una aventura",
+    "artist": "Grupo Niche",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AUna+aventura+artist%3AGrupo+Niche&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "179",
+    "title": "Gotas de lluvia",
+    "artist": "Grupo Niche",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AGotas+de+lluvia+artist%3AGrupo+Niche&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "180",
+    "title": "Sin sentimiento",
+    "artist": "Grupo Niche",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASin+sentimiento+artist%3AGrupo+Niche&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "181",
+    "title": "Buenaventura y Caney",
+    "artist": "Grupo Niche",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ABuenaventura+y+Caney+artist%3AGrupo+Niche&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "182",
+    "title": "Cali ají",
+    "artist": "Grupo Niche",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACali+aj%C3%AD+artist%3AGrupo+Niche&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "183",
+    "title": "Oiga mire vea",
+    "artist": "Guayacán Orquesta",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AOiga+mire+vea+artist%3AGuayac%C3%A1n+Orquesta&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "184",
+    "title": "Cada día que pasa",
+    "artist": "Guayacán Orquesta",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ACada+d%C3%ADa+que+pasa+artist%3AGuayac%C3%A1n+Orquesta&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "185",
+    "title": "Te amo te extraño",
+    "artist": "Guayacán Orquesta",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ATe+amo+te+extra%C3%B1o+artist%3AGuayac%C3%A1n+Orquesta&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "186",
+    "title": "El seis chorreao",
+    "artist": "Richie Ray & Bobby Cruz",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+seis+chorreao+artist%3ARichie+Ray+%26+Bobby+Cruz&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "187",
+    "title": "Sonido bestial",
+    "artist": "Richie Ray & Bobby Cruz",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ASonido+bestial+artist%3ARichie+Ray+%26+Bobby+Cruz&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "188",
+    "title": "Agúzate",
+    "artist": "Richie Ray & Bobby Cruz",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AAg%C3%BAzate+artist%3ARichie+Ray+%26+Bobby+Cruz&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "189",
+    "title": "Idilio",
+    "artist": "Willie Colón",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AIdilio+artist%3AWillie+Col%C3%B3n&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "190",
+    "title": "Aguanile",
+    "artist": "Willie Colón",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AAguanile+artist%3AWillie+Col%C3%B3n&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "191",
+    "title": "Che Che Colé",
+    "artist": "Willie Colón",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AChe+Che+Col%C3%A9+artist%3AWillie+Col%C3%B3n&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "192",
+    "title": "Mi negrita me espera",
+    "artist": "Ismael Rivera",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AMi+negrita+me+espera+artist%3AIsmael+Rivera&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "193",
+    "title": "El nazareno",
+    "artist": "Ismael Rivera",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AEl+nazareno+artist%3AIsmael+Rivera&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "194",
+    "title": "Año nuevo vida nueva",
+    "artist": "Billo’s Caracas Boys",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Ritual de despedida o bienvenida del año.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AA%C3%B1o+nuevo+vida+nueva+artist%3ABillo%E2%80%99s+Caracas+Boys&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "195",
+    "title": "La casa de Fernando",
+    "artist": "Billo’s Caracas Boys",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ALa+casa+de+Fernando+artist%3ABillo%E2%80%99s+Caracas+Boys&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "196",
+    "title": "Mi cocha pechocha",
+    "artist": "Los Melódicos",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AMi+cocha+pechocha+artist%3ALos+Mel%C3%B3dicos&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "197",
+    "title": "Zúmbalo",
+    "artist": "Los Melódicos",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AZ%C3%BAmbalo+artist%3ALos+Mel%C3%B3dicos&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "198",
+    "title": "Bomba",
+    "artist": "Los Hermanos Rosario",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3ABomba+artist%3ALos+Hermanos+Rosario&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "199",
+    "title": "Morena ven",
+    "artist": "Los Hermanos Rosario",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AMorena+ven+artist%3ALos+Hermanos+Rosario&type=track&market=CO&limit=5"
+  },
+  {
+    "key": "200",
+    "title": "Abusadora",
+    "artist": "Wilfrido Vargas",
+    "occasion": "Año Viejo",
+    "tags": [],
+    "characterization": "Despedida y celebración; baile o transición de medianoche.",
+    "trackId": null,
+    "verificationStatus": "pending",
+    "searchUrl": "https://api.spotify.com/v1/search?q=track%3AAbusadora+artist%3AWilfrido+Vargas&type=track&market=CO&limit=5"
+  }
+]
