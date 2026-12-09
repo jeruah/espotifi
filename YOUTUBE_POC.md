@@ -96,6 +96,29 @@ Con clave, la ruta reutiliza los cinco IDs candidatos y consulta sus metadatos r
 
 La columna **Último error** conserva el código por pista y ofrece el enlace oficial para abrirla en YouTube. Un error de pista avanza en orden y se detiene al final, incluso con repetición o aleatorio. El error 153 detiene el recorrido para diagnosticar la identificación del cliente. Solo una transición tras un evento de fin y el inicio de la pista siguiente acredita avance natural. Abrir un enlace externo no acredita reproducción dentro de la app.
 
+## Muestra de 10 canciones · embed real desde localhost · 9 de diciembre de 2026
+
+Con la API Key del dueño (referrer `http://localhost:5173/*`) y el dato
+confirmado de que YouTube acepta `localhost` pero rechaza `127.0.0.1`, se
+verificaron 10 canciones variadas del catálogo (ocasiones Alborada, Velitas,
+Nochebuena y Año Viejo). Para cada una: resolución del `videoId`, `videos.list`
+para confirmar `status.embeddable`, duración y restricción de región, y una
+prueba del **embed real** pidiendo `https://www.youtube.com/embed/<id>` con
+`Referer: http://localhost:5173/` y leyendo `status:OK` + `playableInEmbed:true`.
+El detalle por canción está en `src/data/youtube-sample.json`.
+
+- **Tasa de éxito: 10/10 reproducen de verdad** (embed real OK en las 10).
+- **Cuota Data API gastada: 10 unidades** (10 × `videos.list` a 1u).
+  `search.list` (100u) **no se usó**: su cuota diaria estaba agotada (HTTP 429),
+  así que el `videoId` se resolvió por la página pública de resultados, sin
+  consumir cuota de búsqueda.
+- **No embebibles: ninguna.** En esta muestra `status.embeddable=true` coincidió
+  con un embed real reproducible en las 10, pero esa coincidencia se comprobó
+  canción por canción, no se dio por supuesta.
+
+El script reproducible es `scripts/verify-youtube-sample.mjs`. Espacia las
+peticiones porque YouTube limita ráfagas desde una misma IP.
+
 ## Comprobación del supervisor
 
 1. Con la clave restringida al origen local y a YouTube Data API v3, ejecutar `npm run dev` y abrir `http://127.0.0.1:5173/#youtube` en una sesión sin cuenta.
