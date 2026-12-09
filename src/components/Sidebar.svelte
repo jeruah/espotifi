@@ -10,7 +10,7 @@
 
 <nav id="sidebar-nav" class="sidebar" class:open={navOpen} aria-label="Colecciones de diciembre">
   <button class="brand" onclick={() => onhome?.()} aria-current={activeId === 'home'}>
-    <img src="/images/branding/logo.jpg" alt="Diciembre colombiano" />
+    <img src="/images/branding/logo.webp" alt="Diciembre colombiano" />
   </button>
 
   <ul>
@@ -103,7 +103,7 @@
     bottom: 0;
     left: 0;
     height: 145px;
-    background: url('/images/branding/ciudad.jpg') bottom center / 100% auto no-repeat;
+    background: url('/images/branding/ciudad.webp') bottom center / 100% auto no-repeat;
     opacity: 0.9;
     pointer-events: none;
   }

@@ -57,7 +57,7 @@
     padding: 2rem clamp(1rem, 4vw, 2.5rem);
     background:
       linear-gradient(90deg, var(--bg) 0%, rgba(6, 22, 18, 0.84) 38%, rgba(6, 22, 18, 0.08) 100%),
-      url('/images/branding/hero.jpg') right center / cover no-repeat;
+      url('/images/branding/hero.webp') right center / cover no-repeat;
   }
 
   .intro-copy {
