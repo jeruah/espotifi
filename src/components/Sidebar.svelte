@@ -1,8 +1,4 @@
 <script>
-  // Navigation sidebar. Lists the six collections as buttons; every collection
-  // is reachable on any date (RF-03). On narrow screens it slides in when the
-  // labeled menu control is opened. Playback is YouTube with no login, so the
-  // sidebar holds no account control.
   let {
     collections = [],
     activeId = 'home',
@@ -12,14 +8,9 @@
   } = $props();
 </script>
 
-<nav
-  id="sidebar-nav"
-  class="sidebar"
-  class:open={navOpen}
-  aria-label="Colecciones de diciembre"
->
+<nav id="sidebar-nav" class="sidebar" class:open={navOpen} aria-label="Colecciones de diciembre">
   <button class="brand" onclick={() => onhome?.()} aria-current={activeId === 'home'}>
-    Diciembre colombiano
+    <img src="/images/branding/logo.jpg" alt="Diciembre colombiano" />
   </button>
 
   <ul>
@@ -30,20 +21,23 @@
           aria-current={activeId === collection.id}
           onclick={() => onselect?.(collection.id)}
         >
+          <span class="collection-icon" aria-hidden="true">{collection.icon}</span>
           {collection.label}
         </button>
       </li>
     {/each}
   </ul>
 
-  <!-- No account control: YouTube playback needs no login. -->
+  <div class="city" aria-hidden="true"></div>
 </nav>
 
 <style>
   .sidebar {
     grid-column: 1;
     grid-row: 1 / span 2;
-    padding: 1.5rem 1rem;
+    position: relative;
+    overflow: hidden;
+    padding: 0.75rem 1rem;
     background: var(--sidebar-bg);
     border-right: 1px solid var(--line);
   }
@@ -51,47 +45,67 @@
   .brand {
     display: block;
     width: 100%;
-    text-align: left;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--brand);
-    background: none;
+    height: 185px;
+    padding: 0;
     border: 0;
-    padding: 0 0 1rem;
+    background: none;
     cursor: pointer;
-    font-family: inherit;
+  }
+
+  .brand img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+    position: relative;
+    z-index: 1;
     display: grid;
-    gap: 0.35rem;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .collection {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
     width: 100%;
-    text-align: left;
-    padding: 0.6rem 0.75rem;
+    padding: 0.65rem 0.7rem;
     border: 1px solid transparent;
-    border-radius: 0.5rem;
+    border-radius: 999px;
     background: none;
     color: var(--text);
-    font: inherit;
+    text-align: left;
     cursor: pointer;
   }
 
-  .collection:hover {
-    background: var(--surface);
+  .collection:hover { background: var(--surface); }
+
+  .collection[aria-current='true'] {
+    background: #49682a;
+    font-weight: 700;
   }
 
-  /* Active state uses a left bar and weight, not color alone (accessibility). */
-  .collection[aria-current='true'] {
-    background: var(--surface);
-    border-color: var(--line);
-    border-left: 3px solid var(--accent);
-    font-weight: 700;
+  .collection-icon {
+    display: inline-grid;
+    width: 1.4rem;
+    place-items: center;
+    color: var(--text);
+    font-size: 1.35rem;
+  }
+
+  .city {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 145px;
+    background: url('/images/branding/ciudad.jpg') bottom center / 100% auto no-repeat;
+    opacity: 0.9;
+    pointer-events: none;
   }
 
   .collection:focus-visible,
@@ -104,15 +118,13 @@
     .sidebar {
       position: fixed;
       inset: 0 auto 0 0;
-      width: min(80vw, 260px);
+      width: min(84vw, 280px);
       z-index: 15;
       transform: translateX(-100%);
       transition: transform 0.2s ease;
       padding-top: 3.5rem;
     }
 
-    .sidebar.open {
-      transform: translateX(0);
-    }
+    .sidebar.open { transform: translateX(0); }
   }
 </style>

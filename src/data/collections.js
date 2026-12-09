@@ -11,12 +11,12 @@ import catalog from './youtube-catalog.json';
 // The six browsable collections. `id` is stable for navigation and date logic;
 // `label` is the Spanish cultural name shown in the UI (accents kept).
 export const COLLECTIONS = [
-  { id: 'alborada', label: 'La Alborada', occasion: 'Alborada', kind: 'occasion' },
-  { id: 'velitas', label: 'Día de las Velitas', occasion: 'Velitas', kind: 'occasion' },
-  { id: 'nochebuena', label: 'Nochebuena – Niño Dios', occasion: 'Nochebuena', kind: 'occasion' },
-  { id: 'anoviejo', label: 'Año Viejo', occasion: 'Año Viejo', kind: 'occasion' },
-  { id: 'parranda', label: 'Parranda Paisa', kind: 'tag' },
-  { id: 'todo', label: 'Todo Diciembre', kind: 'all' }
+  { id: 'alborada', label: 'La Alborada', icon: '⌂', image: '/images/playlists/alborada.png', occasion: 'Alborada', kind: 'occasion' },
+  { id: 'velitas', label: 'Día de las Velitas', icon: '▦', image: '/images/playlists/velitas.png', occasion: 'Velitas', kind: 'occasion' },
+  { id: 'nochebuena', label: 'Nochebuena – Niño Dios', icon: '★', image: '/images/playlists/nochebuena.jpg', occasion: 'Nochebuena', kind: 'occasion' },
+  { id: 'anoviejo', label: 'Año Viejo', icon: '◔', image: '/images/playlists/ano-viejo.png', occasion: 'Año Viejo', kind: 'occasion' },
+  { id: 'parranda', label: 'Parranda Paisa', icon: '♫', image: '/images/playlists/parranda-paisa.jpg', kind: 'tag' },
+  { id: 'todo', label: 'Todo Diciembre', icon: '▦', image: '/images/playlists/todo-diciembre.jpg', kind: 'all' }
 ];
 
 // Parranda Paisa is a transversal tag, not an occasion, so its membership is
