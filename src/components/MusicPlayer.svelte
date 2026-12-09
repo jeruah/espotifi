@@ -19,10 +19,11 @@
   import { formatDuration } from '../lib/youtube.js';
   import { loadIframePlayerApi } from '../lib/iframePlayer.js';
 
-  // From App: the selected song, and the active collection's songs in order
-  // (the play context for prev/next and auto-advance), plus a callback to move
-  // the selection in App so the list highlight and the player stay in sync.
-  let { song = null, collectionSongs = [], onselectsong = null } = $props();
+  // From App: the selected song, the play context (the ordered list the
+  // SOUNDING song belongs to — NOT the visible playlist, so playback and its
+  // controls survive a view change, RF-12), plus a callback to move the
+  // selection in App so the list highlight and the player stay in sync.
+  let { song = null, playContext = [], onselectsong = null } = $props();
 
   // --- Player lifecycle state ---
   let YT = null; // the window.YT namespace
@@ -52,7 +53,7 @@
   // embeddable: true, but we guard anyway so a future non-embeddable row is
   // skipped honestly instead of showing a dead control.
   const playableSongs = $derived(
-    collectionSongs.filter((s) => s.embeddable && s.videoId)
+    playContext.filter((s) => s.embeddable && s.videoId)
   );
   const isPlayable = $derived(song != null && !!song.embeddable && !!song.videoId);
   const currentIndex = $derived(
@@ -67,6 +68,25 @@
       ? playableSongs.length > 1
       : currentIndex >= 0 && currentIndex < playableSongs.length - 1
   );
+
+  // --- Auto-play on selection (bug 1) --------------------------------------
+
+  // When the selected `song` changes to a new, playable track, load AND start
+  // it right away — the row click is the user gesture, so no separate play
+  // press is needed. Guards:
+  //   - only a playable row (embeddable && videoId) plays;
+  //   - skip when it is already the sounding track (playingKey), so we do not
+  //     reload the current video;
+  //   - loadCurrent() itself no-ops until the player is ready, and
+  //     onPlayerReady() runs loadCurrent() once the lazy player exists, so the
+  //     first click loads exactly once (no double load).
+  // We never auto-start without a click: on first page load `song` is null, so
+  // this effect issues no command.
+  $effect(() => {
+    if (isPlayable && song.key !== playingKey) {
+      loadCurrent();
+    }
+  });
 
   // --- Player construction -------------------------------------------------
 

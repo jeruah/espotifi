@@ -15,6 +15,11 @@
   let view = $state('home');
   let searchQuery = $state('');
   let selectedSong = $state(null);
+  // The play context: the ordered list the SOUNDING song belongs to, used by
+  // the player for prev/next and auto-advance. It is set when a song is picked
+  // from a list and then stays fixed, so playback survives a view change (the
+  // player must not follow the visible playlist — that was bug 2).
+  let playContext = $state([]);
   let navOpen = $state(false);
 
   // The collection to feature on home today, in Bogota time (RF-13).
@@ -38,11 +43,24 @@
     navOpen = false;
   }
 
-  // Selecting a song just updates the player's target; the YouTube player
-  // (RF-05/06) reads the videoId from the selection itself. No login, no live
-  // metadata fetch — the catalog already carries title, artist and videoId.
-  function selectSong(song) {
+  // Selecting a song updates the player's target; the YouTube player reads the
+  // videoId from the selection itself (no login, no live metadata fetch — the
+  // catalog already carries title, artist and videoId).
+  //
+  // `contextSongs` is the list the pick came from (the whole collection). When
+  // a visitor clicks a row we pass it, so prev/next and auto-advance walk that
+  // collection even after the view changes. The player's own prev/next call
+  // this WITHOUT a context (undefined) to move inside the current context, so
+  // we only replace the context when a fresh list gives us one.
+  function selectSong(song, contextSongs) {
     selectedSong = song;
+    if (contextSongs) playContext = contextSongs;
+  }
+
+  // The player's internal prev/next re-selects a track with no new context;
+  // keep the existing one. A row click goes through this with the collection.
+  function selectFromList(song) {
+    selectSong(song, collectionSongs);
   }
 </script>
 
@@ -78,14 +96,14 @@
         totalCount={collectionSongs.length}
         bind:searchQuery
         selectedKey={selectedSong?.key ?? null}
-        onselectsong={selectSong}
+        onselectsong={selectFromList}
       />
     {/if}
   </main>
 
   <MusicPlayer
     song={selectedSong}
-    collectionSongs={collectionSongs}
+    playContext={playContext}
     onselectsong={selectSong}
   />
 
