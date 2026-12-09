@@ -13,7 +13,19 @@
         aria-current={song.key === selectedKey}
         onclick={() => onselectsong?.(song)}
       >
-        <span class="art" aria-hidden="true"></span>
+        <!-- Thumbnail derived from the videoId, no API call and no quota.
+             mqdefault is YouTube's light public still. alt="" (decorative;
+             title and artist are right beside it). On a load error we hide the
+             <img> so the --art-reserve background shows instead of a broken
+             icon; the 48x48 box is reserved either way so rows never shift. -->
+        <img
+          class="art"
+          src={`https://i.ytimg.com/vi/${song.videoId}/mqdefault.jpg`}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          onerror={(event) => (event.currentTarget.style.display = 'none')}
+        />
         <span class="meta">
           <span class="title">{song.title}</span>
           <span class="artist">{song.artist}</span>
@@ -52,12 +64,16 @@
     background: var(--surface);
   }
 
-  /* Reserve artwork space so rows do not shift when a cover is missing. */
+  /* Reserve artwork space so rows do not shift when a cover is missing.
+     --art-reserve shows while the image loads and remains as the fallback if
+     onerror hides the <img>. object-fit: cover fills the 48x48 box without
+     distorting the 320x180 mqdefault still. */
   .art {
     width: 48px;
     height: 48px;
     border-radius: 0.35rem;
     background: var(--art-reserve);
+    object-fit: cover;
     flex: none;
   }
 
