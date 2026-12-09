@@ -19,3 +19,9 @@ src/data/youtube-poc-songs.js
 src/data/youtube-sample.json
 scripts/verify-youtube-sample.mjs
 scripts/resolve-youtube-catalog.mjs
+
+# Docs/specs/requisitos y plantilla de entorno: conservados en local, no versionados
+PROJECT_SPEC.md
+YOUTUBE_POC.md
+catalogo_decembrino.md
+.env.example
