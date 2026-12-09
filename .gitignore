@@ -3,3 +3,19 @@ dist
 .env
 .env.local
 .DS_Store
+
+# Herramientas y entornos locales (no parte del proyecto)
+.agents/
+.aws/
+.codex/
+.vscode/
+*.log
+
+# Restos de PoC / Spotify fuera del flujo actual (conservados en local, no versionados)
+PLAYBACK_POC.md
+src/data/catalog.json
+src/components/YouTubePoC.svelte
+src/data/youtube-poc-songs.js
+src/data/youtube-sample.json
+scripts/verify-youtube-sample.mjs
+scripts/resolve-youtube-catalog.mjs
