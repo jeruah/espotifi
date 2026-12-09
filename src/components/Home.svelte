@@ -1,7 +1,4 @@
 <script>
-  // Home view. Features the six collections as entry points, with Parranda Paisa
-  // shown alongside the four celebrations (RF-01). The collection for today's
-  // Bogota date is highlighted (RF-13); every card still opens on any date.
   let { collections = [], highlightedId = 'todo', onselect } = $props();
 
   const highlighted = $derived(
@@ -11,15 +8,13 @@
 
 <section class="home">
   <header class="intro">
-    <h2>Explora la música de diciembre</h2>
-    <p>
-      Descubre las grabaciones por celebración o por la tradición parrandera
-      antioqueña.
-    </p>
+    <div class="intro-copy">
+      <h1>Explora la música de diciembre</h1>
+      <p>Descubre las grabaciones por celebración o por la tradición parrandera antioqueña.</p>
+      <p class="motto">¡Que suene la Navidad en Colombia!</p>
+    </div>
     {#if highlighted}
-      <p class="today" aria-live="polite">
-        Hoy destacamos <strong>{highlighted.label}</strong>.
-      </p>
+      <span class="sr-only" aria-live="polite">Hoy destacamos {highlighted.label}.</span>
     {/if}
   </header>
 
@@ -32,10 +27,14 @@
           data-collection={collection.id}
           onclick={() => onselect?.(collection.id)}
         >
-          <span class="card-label">{collection.label}</span>
-          {#if collection.id === highlightedId}
-            <span class="badge">Destacado hoy</span>
-          {/if}
+          <img src={collection.image} alt="" aria-hidden="true" />
+          <span class="card-shade" aria-hidden="true"></span>
+          <span class="card-content">
+            <span class="card-label">{collection.label}</span>
+            {#if collection.id === highlightedId}
+              <span class="badge">★ Destacado hoy</span>
+            {/if}
+          </span>
         </button>
       </li>
     {/each}
@@ -45,84 +44,114 @@
 <style>
   .home {
     display: grid;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
 
-  .intro h2 {
-    margin: 0 0 0.35rem;
+  .intro {
+    position: relative;
+    min-height: 205px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    margin: -1.5rem clamp(-2.5rem, -4vw, -1rem) 0;
+    padding: 2rem clamp(1rem, 4vw, 2.5rem);
+    background:
+      linear-gradient(90deg, var(--bg) 0%, rgba(6, 22, 18, 0.84) 38%, rgba(6, 22, 18, 0.08) 100%),
+      url('/images/branding/hero.jpg') right center / cover no-repeat;
+  }
+
+  .intro-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 730px;
+  }
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(2rem, 3.7vw, 3rem);
+    line-height: 1.05;
   }
 
   .intro p {
     margin: 0.25rem 0;
     color: var(--text-muted);
+    font-size: 1.03rem;
   }
 
-  .today strong {
-    color: var(--brand);
+  .motto {
+    margin-top: 0.8rem !important;
+    color: var(--brand) !important;
+    font: italic 700 1.45rem Georgia, serif;
   }
 
   .collection-grid {
-    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(150px, 1fr));
+    gap: 0.9rem;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1rem;
+    list-style: none;
   }
 
   .card {
+    position: relative;
     width: 100%;
-    min-height: 120px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 0.5rem;
-    padding: 1rem;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    min-height: 260px;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid rgba(246, 188, 72, 0.25);
+    border-radius: 1rem;
     background: var(--surface);
     color: var(--text);
-    font: inherit;
     text-align: left;
     cursor: pointer;
   }
 
-  /* Per-collection motifs: dawn tones for Alborada, farol glow for Velitas. */
-  .card[data-collection='alborada'] {
-    background: linear-gradient(160deg, #3a2a52 0%, #b5643c 70%, #f0a860 100%);
+  .card img,
+  .card-shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
-  .card[data-collection='velitas'] {
-    background: linear-gradient(160deg, #10234a 0%, #35306a 55%, #e8a23a 100%);
+
+  .card img { object-fit: cover; }
+  .card[data-collection='anoviejo'] img { object-position: 60% center; }
+
+  .card-shade {
+    background: linear-gradient(180deg, transparent 35%, rgba(5, 10, 7, 0.9) 100%);
   }
-  .card[data-collection='nochebuena'] {
-    background: linear-gradient(160deg, #0f2d33 0%, #16524a 70%, #d8c070 100%);
-  }
-  .card[data-collection='anoviejo'] {
-    background: linear-gradient(160deg, #241243 0%, #5a2a6a 70%, #c9558f 100%);
-  }
-  .card[data-collection='parranda'] {
-    background: linear-gradient(160deg, #4a1d1d 0%, #9c3f2a 70%, #e0a23a 100%);
-  }
-  .card[data-collection='todo'] {
-    background: linear-gradient(160deg, #1b1c36 0%, #2c2e52 100%);
+
+  .card-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    width: 100%;
+    height: 100%;
+    gap: 0.45rem;
+    padding: 1rem;
   }
 
   .card-label {
-    font-size: 1.15rem;
-    font-weight: 700;
+    font: 700 clamp(1rem, 1.3vw, 1.3rem) Georgia, serif;
+    line-height: 1.05;
   }
 
-  /* Featured card marked by both a ring and a text badge, not color alone. */
   .card.featured {
-    outline: 3px solid var(--accent);
-    outline-offset: 2px;
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    box-shadow: 0 0 18px rgba(246, 188, 72, 0.55);
   }
 
   .badge {
-    align-self: flex-start;
-    padding: 0.15rem 0.55rem;
+    padding: 0.25rem 0.6rem;
     border-radius: 999px;
-    background: rgba(0, 0, 0, 0.45);
+    background: var(--accent);
+    color: #1d220e;
     font-size: 0.75rem;
     font-weight: 700;
   }
@@ -130,5 +159,34 @@
   .card:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 1100px) {
+    .collection-grid { grid-template-columns: repeat(3, minmax(160px, 1fr)); }
+  }
+
+  @media (max-width: 560px) {
+    .intro {
+      min-height: 250px;
+      margin-right: -1rem;
+      margin-left: -1rem;
+      padding-top: 4rem;
+      align-items: flex-end;
+    }
+
+    .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { min-height: 210px; }
   }
 </style>

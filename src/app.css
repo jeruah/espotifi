@@ -1,58 +1,38 @@
-/* Global base styles and the shared palette. Plain CSS only (RD-06).
-   The look is a deep Colombian December evening lit by warm farol glow:
-   a dark blue-violet night, candle amber as the accent, with per-collection
-   motifs (dawn for Alborada, farol for Velitas) layered on the home cards. */
+/* Global base styles and the approved Colombian December palette. */
 :root {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: Arial, system-ui, sans-serif;
   color-scheme: dark;
-
-  /* Layout */
-  --sidebar-width: 240px;
-  /* Height reserved for the fixed bottom player. Used BOTH to size the player
-     and to pad the content so the last song is never hidden behind it; keeping
-     one source of truth stops the two values from drifting apart. The mobile
-     media query raises it because the player wraps and grows there. */
-  --player-height: 170px;
-
-  /* Night background and surfaces */
-  --bg: #0d1026;
-  --surface: #1b1f3d;
-  --sidebar-bg: #141732;
-  --player-bg: #171a38;
-  --line: #2c315c;
-  --art-reserve: #2a2f55;
-
-  /* Text */
-  --text: #f3f1ff;
-  --text-muted: #a7a9c8;
-  --brand: #ffcf7a;
-
-  /* Candle amber accent and focus ring */
-  --accent: #f0a860;
-  --focus: #ffd27a;
-
-  /* State colors paired with text labels, never color alone */
-  --warn-text: #ffc062;
-  --ok-text: #8fe3a6;
+  --sidebar-width: 258px;
+  --player-height: 112px;
+  --bg: #061612;
+  --surface: #0c2119;
+  --sidebar-bg: #082017;
+  --player-bg: #0a1d16;
+  --line: #3b4938;
+  --art-reserve: #1c3827;
+  --text: #fff1d7;
+  --text-muted: #c7c6b5;
+  --brand: #f6bc48;
+  --accent: #f6bc48;
+  --focus: #ffe08b;
+  --warn-text: #f6bc48;
+  --ok-text: #809c48;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html,
-body {
+html, body {
   margin: 0;
   min-height: 100vh;
 }
 
 body {
-  background:
-    radial-gradient(1200px 600px at 80% -10%, #2a1f4a 0%, transparent 60%),
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
 }
 
-h2 {
-  font-size: 1.35rem;
+button, input { font: inherit; }
+
+h1, h2, h3 {
+  font-family: Georgia, 'Times New Roman', serif;
 }

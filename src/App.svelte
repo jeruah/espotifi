@@ -139,7 +139,7 @@
       grid-template-columns: 1fr;
       /* On mobile the player wraps (flex-wrap) and stacks its controls full
          width, so it is taller; raise the reserved height to match. */
-      --player-height: 280px;
+      --player-height: 300px;
     }
 
     .main-view {

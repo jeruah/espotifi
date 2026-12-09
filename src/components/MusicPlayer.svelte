@@ -350,6 +350,9 @@
     {/if}
 
     <div class="controls" role="group" aria-label="Controles de reproducción">
+      <button class="mode" class:active={shuffle} aria-label="Aleatorio" title="Aleatorio" aria-pressed={shuffle} onclick={toggleShuffle}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 4-3 5-5m2-2c2-3 3-5 5-5h3m-4-4 4 4-4 4"/></svg>
+      </button>
       <button class="control" aria-label="Anterior" onclick={goPrev} disabled={!hasPrev || !isPlayable}>⏮</button>
       <button
         class="control play"
@@ -358,6 +361,9 @@
         disabled={!isPlayable}
       >{isPlaying ? '⏸' : '▶'}</button>
       <button class="control" aria-label="Siguiente" onclick={goNext} disabled={!hasNext || !isPlayable}>⏭</button>
+      <button class="mode" class:active={repeat} aria-label="Repetir pista" title="Repetir pista" aria-pressed={repeat} onclick={toggleRepeat}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 2 4 4-4 4M4 11V8a2 2 0 0 1 2-2h14M8 22l-4-4 4-4m12-1v3a2 2 0 0 1-2 2H4"/></svg>
+      </button>
     </div>
 
     <div class="progress">
@@ -377,20 +383,10 @@
       <span class="time" aria-hidden="true">{formatDuration(durationMs)}</span>
     </div>
 
-    <div class="modes" role="group" aria-label="Modos de reproducción">
-      <button
-        class="mode"
-        class:active={shuffle}
-        aria-pressed={shuffle}
-        onclick={toggleShuffle}
-      >{shuffle ? 'Aleatorio: on' : 'Aleatorio: off'}</button>
-      <button
-        class="mode"
-        class:active={repeat}
-        aria-pressed={repeat}
-        onclick={toggleRepeat}
-      >{repeat ? 'Repetir pista: on' : 'Repetir pista: off'}</button>
-      <label class="volume">
+  </div>
+  <div class="volume-panel">
+      <label class="volume" title="En iPhone/iPad usa el volumen del dispositivo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
         <span class="sr-only">Volumen</span>
         <input
           type="range"
@@ -402,8 +398,6 @@
           aria-label="Volumen"
         />
       </label>
-    </div>
-
     <span class="deferred-note">
       En iPhone/iPad el volumen se controla desde el dispositivo (YouTube no
       permite ajustarlo desde la app).
@@ -425,16 +419,19 @@
     z-index: 30;
     box-sizing: border-box;
     min-height: var(--player-height);
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(620px, 38vw)) minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
-    padding: 0.75rem clamp(1rem, 4vw, 1.5rem);
+    padding: 0.55rem clamp(1rem, 3vw, 1.75rem);
     background: var(--player-bg);
-    border-top: 1px solid var(--line);
+    border: 1px solid var(--ok-text);
+    border-radius: 0.9rem 0.9rem 0 0;
+    box-shadow: 0 -5px 18px rgba(0, 0, 0, 0.25);
   }
 
   .now-playing {
+    grid-column: 1;
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -444,11 +441,11 @@
   /* The YouTube player, kept visible as a small 16:9 frame (policy: never
      hidden or obstructed). It fills with the <iframe> once a track plays. */
   .player-frame {
-    width: 220px;
+    width: 150px;
     aspect-ratio: 16 / 9;
     flex: none;
     background: #000;
-    border-radius: 0.35rem;
+    border-radius: 0.45rem;
     overflow: hidden;
   }
 
@@ -465,7 +462,7 @@
   }
 
   .title {
-    font-weight: 600;
+    font: 700 0.95rem Georgia, serif;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -496,31 +493,46 @@
   .player-error {
     font-size: 0.75rem;
     color: var(--warn-text);
-    max-width: 320px;
+    max-width: 220px;
   }
 
   .transport {
+    grid-column: 2;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    width: 100%;
     gap: 0.3rem;
     flex: none;
   }
 
   .controls {
     display: flex;
-    gap: 0.4rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
   }
 
   .control {
     width: 40px;
     height: 40px;
-    border: 1px solid var(--line);
+    border: 1px solid transparent;
     border-radius: 999px;
-    background: var(--surface);
+    background: transparent;
     color: var(--text);
     font-size: 1rem;
     cursor: pointer;
+  }
+
+  .control.play {
+    width: 36px;
+    height: 36px;
+    background: var(--text);
+    border-color: var(--text);
+    color: #10200f;
+    font-size: 1.2rem;
   }
 
   .control:disabled {
@@ -536,6 +548,7 @@
 
   .progress {
     display: flex;
+    width: 100%;
     align-items: center;
     gap: 0.5rem;
   }
@@ -547,24 +560,30 @@
   }
 
   .seek {
-    width: 160px;
+    flex: 1;
+    min-width: 0;
   }
 
   .seek input {
     width: 100%;
   }
 
-  .modes {
+  .volume-panel {
+    grid-column: 3;
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    justify-content: flex-end;
   }
 
   .mode {
-    padding: 0.25rem 0.6rem;
-    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    border: 1px solid transparent;
     border-radius: 999px;
-    background: var(--surface);
+    background: transparent;
     color: var(--text);
     font: inherit;
     font-size: 0.72rem;
@@ -576,19 +595,42 @@
     color: var(--accent);
   }
 
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+  }
+
+  input[type='range'] { accent-color: var(--text); }
+  input:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
   .volume {
-    width: 90px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 140px;
   }
 
   .volume input {
-    width: 100%;
+    width: 110px;
+    min-width: 0;
   }
 
   .deferred-note {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    max-width: 320px;
-    text-align: right;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .sr-only {
@@ -605,14 +647,21 @@
 
   @media (max-width: 720px) {
     .player {
+      display: flex;
       flex-wrap: wrap;
+      border-radius: 1rem 1rem 0 0;
     }
 
+    .now-playing,
     .transport {
-      align-items: flex-start;
       width: 100%;
     }
 
+    .now-playing { align-items: flex-start; }
+    .player-frame { width: min(180px, 42vw); }
+    .progress { width: 100%; }
+    .seek { width: 100%; }
+    .volume-panel { width: 100%; justify-content: center; }
     .deferred-note,
     .player-error {
       text-align: left;
