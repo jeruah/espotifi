@@ -12,7 +12,7 @@ CSS. See [PROJECT_SPEC.md](PROJECT_SPEC.md) for the full specification and
 
 ```bash
 npm install
-npm run dev     # local development server (use 127.0.0.1, see below)
+npm run dev     # local development server at http://127.0.0.1:5173
 npm run build   # production build into dist/
 npm run preview # serve the production build locally
 ```
@@ -23,10 +23,16 @@ Live metadata needs a Spotify app and two environment variables.
 
 1. In the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard),
    create an app. Copy its **Client ID** (this value is public).
-2. Register the exact **Redirect URI** your app uses. Spotify matches it
-   character for character and **does not accept `localhost`** — use the
-   loopback IP for local development, for example `http://127.0.0.1:5173/callback`.
-   Use an `https://` redirect in deployment. See the
+2. Register this exact **Redirect URI** for local development:
+
+   ```
+   http://127.0.0.1:5173/callback
+   ```
+
+   Spotify matches it character for character and **does not accept
+   `localhost`** — the dev server is pinned to the loopback IP `127.0.0.1` on
+   port `5173` for this reason (see `vite.config.js`). Use an `https://`
+   redirect in deployment. See the
    [redirect URI rules](https://developer.spotify.com/documentation/web-api/concepts/redirect_uri).
 3. Copy `.env.example` to `.env` and set the values:
 
@@ -42,10 +48,12 @@ Live metadata needs a Spotify app and two environment variables.
    Vite exposes only variables whose names start with `VITE_`, and every such
    variable is public in the browser bundle. There is **no client secret** in
    this flow, so none is stored. `.env` is gitignored.
-4. Run the dev server on the loopback host so the origin matches the redirect:
+4. Run the dev server. It is pinned to the loopback host and port in
+   `vite.config.js`, which also serves the app at the `/callback` path, so the
+   origin and redirect match with no extra flags:
 
    ```bash
-   npm run dev -- --host 127.0.0.1
+   npm run dev
    ```
 
 ## How the login works (PKCE), for a student
@@ -74,8 +82,7 @@ is embedded, inspecting the production bundle reveals no credentials.
 
 ## Demo steps
 
-1. Set up `.env` and run `npm run dev -- --host 127.0.0.1`; open
-   `http://127.0.0.1:5173`.
+1. Set up `.env` and run `npm run dev`; open `http://127.0.0.1:5173`.
 2. Click **Conectar con Spotify** and approve access. You return signed in.
 3. Open **La Alborada** and select **La pelea con el diablo** (id 001, the one
    verified recording). The player shows its live title, artist, album, artwork
