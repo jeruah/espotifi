@@ -76,7 +76,7 @@ export class SpotifyError extends Error {
     super(message);
     this.name = 'SpotifyError';
     // kind is one of: 'config', 'denied', 'state', 'auth', 'expired',
-    // 'notfound', 'rate_limit', 'network', 'unknown'.
+    // 'notfound', 'forbidden', 'rate_limit', 'network', 'unknown'.
     this.kind = kind;
   }
 }
@@ -278,6 +278,10 @@ export function disconnect() {
  * Returns { title, artist, album, artworkUrl, durationMs } shaped for the UI.
  * Throws a SpotifyError whose kind drives the recovery message (RF-14):
  *   'expired'    no usable token -> offer "Volver a conectar".
+ *   'forbidden'  403; the signed-in account is not allowed to use the app
+ *                (typically the app is in Development mode and the account is
+ *                not added as a user in the Developer Dashboard), or the id /
+ *                market is wrong.
  *   'notfound'   track unavailable in this market or removed.
  *   'rate_limit' 429; honors Retry-After (seconds) in err.retryAfter.
  *   'network'    the request could not reach Spotify (offline).
@@ -310,6 +314,17 @@ export async function getTrack(trackId) {
     // Token rejected mid-session: drop it and ask for reconnection.
     disconnect();
     throw new SpotifyError('expired', 'Tu sesión de Spotify expiró. Vuelve a conectar.');
+  }
+
+  if (response.status === 403) {
+    // RF-14: a valid user token still gets 403 when the account is not allowed
+    // to use the app. The common cause is the app being in Development mode
+    // with the signed-in account not added in the Developer Dashboard; the
+    // other is a wrong id or market. The message tells the owner both fixes.
+    throw new SpotifyError(
+      'forbidden',
+      'Spotify rechazó la solicitud (403). Si tu app está en modo Development, añade esta cuenta como usuario en el Developer Dashboard; si no, verifica que el id y el mercado de la grabación sean correctos.'
+    );
   }
 
   if (response.status === 404) {

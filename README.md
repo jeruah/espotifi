@@ -113,6 +113,28 @@ title, artist and album match the editorial row before keeping the id as
 credentials are available there, so it remains a documented demo step rather
 than a recorded result.
 
+### Si ves un error 403 al cargar metadata
+
+Al seleccionar **La pelea con el diablo** (id `1Dpf8akMdacQjuvy79zrIo`) con una
+sesión de Spotify válida, un **403** significa que la cuenta con la que
+iniciaste sesión no está autorizada para usar la app. La causa típica es que la
+app está en **modo Development** en el Spotify Developer Dashboard: en ese modo
+solo las cuentas agregadas a mano pueden usar la API. Volver a conectar **no**
+lo arregla; hay que autorizar la cuenta.
+
+1. **Añade la cuenta como usuario autorizado.** En el
+   [Spotify Developer Dashboard](https://developer.spotify.com/dashboard), abre
+   tu app → **Settings** → **User Management** → **Add user** y agrega el nombre
+   y el correo de la cuenta de Spotify que inicia sesión. (Alternativa: solicita
+   el modo **Extended Quota** / producción para quitar la lista de usuarios.)
+2. **Reverifica el id de la grabación.** El spec pide confirmar el único id
+   localizado contra una consulta en vivo, y quedó pendiente. Ya autorizada la
+   cuenta, haz un `GET /v1/tracks/1Dpf8akMdacQjuvy79zrIo` real (o selecciona la
+   entrada 001, o llama `getTrack('1Dpf8akMdacQjuvy79zrIo')`) y confirma que el
+   **título**, **artista** y **álbum** devueltos coinciden con la fila editorial
+   (`La pelea con el diablo — Octavio Mesa`) antes de dar el id por `verified`.
+   Si el id o el mercado son incorrectos, el 403 (o un 404) persiste.
+
 ## Playback: Web Playback SDK player, with Spotify Embed fallback
 
 The owner chose the **Spotify Web Playback SDK** as the full player's playback
