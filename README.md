@@ -87,9 +87,20 @@ is embedded, inspecting the production bundle reveals no credentials.
 3. Open **La Alborada** and select **La pelea con el diablo** (id 001, the one
    verified recording). The player shows its live title, artist, album, artwork
    and duration from Spotify.
-4. Select any other (pending) recording: it stays **Pendiente de verificación**
-   with no metadata request.
-5. Click **Desconectar**: tokens and player state clear.
+4. Press **play** (▶). With a **Premium** account the track plays in this tab:
+   check pause/resume, previous/next through the collection (stop at the ends),
+   elapsed time advancing, the seek slider, volume, and the shuffle/repeat modes
+   showing their actual state. Navigate home/collection/search and confirm the
+   track keeps playing (RF-12).
+5. With a **non-Premium** account, the player falls back to the **Spotify Embed**
+   for that track and explains why — no simulated audio.
+6. Select any other (pending) recording: it stays **Pendiente de verificación**
+   and cannot be played, with no metadata request.
+7. Click **Desconectar**: tokens and player state clear.
+
+A separate end-to-end validation harness for the six playback checks lives at the
+`#poc` route ([`src/components/PlaybackPoC.svelte`](src/components/PlaybackPoC.svelte));
+see [PLAYBACK_POC.md](PLAYBACK_POC.md).
 
 ### Verification step: recheck id 001
 
@@ -102,21 +113,65 @@ title, artist and album match the editorial row before keeping the id as
 credentials are available there, so it remains a documented demo step rather
 than a recorded result.
 
-## Known limitation: playback is deferred
+## Playback: Web Playback SDK player, with Spotify Embed fallback
 
-Live **metadata** (RF-05) is implemented. Full **playback** (RF-06 to RF-12 —
-play/pause, previous/next, seek, volume, shuffle/repeat) is **deferred**: it
-requires a **Spotify Premium account** and an **eligible active device**, which
-the owner has not provided yet. The player's transport controls are present but
-inert, with a visible "Reproducción pendiente de autorización" note. No playback
-endpoints are called. The chosen playback route (Spotify Connect, Web Playback
-SDK, or Embed) and its controls are a supervisor decision for a later increment.
+The owner chose the **Spotify Web Playback SDK** as the full player's playback
+mechanism, with the **Spotify Embed** as the documented non-Premium fallback.
+The player lives in [`src/components/MusicPlayer.svelte`](src/components/MusicPlayer.svelte)
+and stays mounted while you navigate (RF-12), so playback and control state
+survive moving between home, a collection and search.
+
+**How the audio is produced.** The Web API returns metadata and *accepts*
+playback commands; it never returns audio. The **Web Playback SDK** (loaded once
+as Spotify's own hosted `<script>`, the only added dependency) turns this browser
+into a Spotify Connect device and produces the audio. **Full playback requires a
+Spotify Premium account.** The SDK device starts on the first **play**.
+
+**Controls (RF-06 to RF-12).**
+
+- **RF-06 Play** — transfers playback to this browser's SDK device, then starts
+  the selected verified recording.
+- **RF-07 Pause / resume** — the SDK's `togglePlay()`; resume continues from the
+  reported position.
+- **RF-08 Previous / next** — steps through the active collection in editorial
+  order with **shuffle OFF**. Agreed behavior: **stop at the ends** — previous is
+  disabled on the first playable track, next on the last (no wrap-around).
+- **RF-09 Elapsed time / duration** — read from the live SDK state and polled
+  each second so it advances during playback and updates on pause and track
+  change.
+- **RF-10 Volume** — the SDK's `setVolume`. If the device rejects volume control,
+  the player says so and disables the slider.
+- **RF-11 Shuffle / repeat** — toggles that show the **actual** mode read back
+  from the SDK state (repeat cycles off → list → track). The player keeps
+  shuffle off for ordered stepping.
+- **RF-12 Persistence** — the player is mounted in `App.svelte`, so navigation
+  does not unmount it or reset playback.
+
+**Non-Premium / unsupported browser fallback (RF-14).** When the SDK reports an
+`account_error` (not Premium), an initialization error, or the browser cannot run
+the SDK, the player **falls back to the Spotify Embed** iframe for the selected
+track and shows the reason. The embed has Spotify's own reduced controls (no
+custom seek/volume/shuffle/repeat and no 30s-preview beyond what Spotify
+allows). **No audio is simulated** in any path (RD-13).
+
+**Error and recovery states (RF-14).** A denied login, an expired session, an
+unavailable recording, an interrupted connection and a `429` (honoring
+`Retry-After`) each show a readable line; browsing stays available and the
+listener can recover.
+
+### What can and cannot be verified without Premium
+
+The code is written against the real Web Playback SDK and real Web API, builds
+clean (`npm run build`), and degrades honestly. **Hearing audio (RF-06 step 4)
+needs a Premium account and a supported desktop browser**, so it is the
+supervisor's **live check**, not something verifiable in CI. The validation
+procedure is in [PLAYBACK_POC.md](PLAYBACK_POC.md).
 
 ## Layout
 
-- `src/components/` — UI components (Sidebar, Home, Playlist, SongList, SearchBar, MusicPlayer).
+- `src/components/` — UI components (Sidebar, Home, Playlist, SongList, SearchBar, MusicPlayer, PlaybackPoC).
 - `src/data/catalog.json` — runtime catalog of 200 entries, derived from `catalogo_decembrino.md`.
 - `src/data/collections.js` — collection definitions and membership rules.
-- `src/lib/` — date-highlight and local-search helpers.
-- `src/services/spotify.js` — Spotify Web API service (PKCE auth, track metadata).
+- `src/lib/` — date-highlight and local-search helpers, and the Web Playback SDK loader.
+- `src/services/spotify.js` — Spotify Web API service (PKCE auth, track metadata, player commands).
 - `src/App.svelte`, `src/main.js`, `src/app.css` — app shell.

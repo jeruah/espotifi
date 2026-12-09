@@ -16,7 +16,8 @@
     getTrack,
     handleRedirectCallback,
     isConfigured,
-    isConnected
+    isConnected,
+    PLAYBACK_SCOPES
   } from './services/spotify.js';
 
   // view is either 'home' or a collection id. selectedSong is the chosen entry.
@@ -105,7 +106,10 @@
     errorMessage = '';
     canReconnect = false;
     try {
-      await connect();
+      // The full player needs streaming + player-control permissions, so the
+      // main app now logs in with PLAYBACK_SCOPES (RF-06..RF-12). Metadata
+      // (RF-05) works under the same session.
+      await connect(PLAYBACK_SCOPES);
     } catch (error) {
       errorMessage = error.message;
     }
@@ -176,7 +180,11 @@
     song={selectedSong}
     metadata={trackMetadata}
     loading={metadataLoading}
+    collectionSongs={collectionSongs}
+    {connected}
+    onselectsong={selectSong}
   />
+
 </div>
 
 <style>
