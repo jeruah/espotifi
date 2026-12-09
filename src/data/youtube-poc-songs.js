@@ -4,20 +4,14 @@
 // recognizable and to span the four occasions (Alborada, Velitas, Nochebuena,
 // Año Viejo). Song 001 is the project priority.
 //
-// NO videoId is hard-coded for the catalog songs. The real id is resolved at
-// runtime from the YouTube Data API (search.list), which needs the owner's
-// VITE_YOUTUBE_API_KEY. Without the key the PoC cannot resolve these, and it
-// says so instead of inventing an id.
-//
-// Validation-7 note: in the real app these searches run ONCE during catalog
-// preparation (search.list = 100 quota units each) and the resolved videoId is
-// stored. At runtime the app reuses the stored id for free.
+// Candidate IDs resolved through the Data API for this five-song PoC.
+// Metadata is fetched live. An ID alone does not establish playback.
 export const YOUTUBE_POC_SONGS = [
-  { key: '001', title: 'La pelea con el diablo', artist: 'Octavio Mesa', occasion: 'Alborada' },
-  { key: '059', title: 'El farol borracho', artist: 'Joaquín Bedoya', occasion: 'Velitas' },
-  { key: '106', title: 'Feliz Nochebuena', artist: 'Rodolfo Aicardi', occasion: 'Nochebuena' },
-  { key: '151', title: 'El año viejo', artist: 'Tony Camargo', occasion: 'Año Viejo' },
-  { key: '152', title: 'Faltan cinco pa’ las doce', artist: 'Néstor Zavarce', occasion: 'Año Viejo' }
+  { key: '001', videoId: 'Ma78M6f7UHY', title: 'La pelea con el diablo', artist: 'Octavio Mesa', occasion: 'Alborada' },
+  { key: '059', videoId: '4LQZeok9g_o', title: 'El farol borracho', artist: 'Joaquín Bedoya', occasion: 'Velitas' },
+  { key: '106', videoId: 'lrWdjPZXR7I', title: 'Feliz Nochebuena', artist: 'Rodolfo Aicardi', occasion: 'Nochebuena' },
+  { key: '151', videoId: 'Sd8qFu-KenA', title: 'El año viejo', artist: 'Tony Camargo', occasion: 'Año Viejo' },
+  { key: '152', videoId: 'RgbFLWG5wOI', title: 'Faltan cinco pa’ las doce', artist: 'Néstor Zavarce', occasion: 'Año Viejo' }
 ];
 
 // EXAMPLE videoIds used ONLY to exercise the IFrame Player, its controls,

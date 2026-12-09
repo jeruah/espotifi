@@ -16,7 +16,6 @@
   import { onMount, onDestroy } from 'svelte';
   import {
     isDataApiConfigured,
-    resolveVideoId,
     fetchVideoDetails,
     formatDuration,
     YouTubeError
@@ -33,7 +32,7 @@
     controls: { label: '4. Controles propios sobre el IFrame', state: 'idle', note: 'Sin iniciar.' },
     autoadvance: { label: '5. Transición automática entre canciones', state: 'idle', note: 'Sin iniciar.' },
     errors: { label: '6. Errores (no embeddable / no disponible / región)', state: 'idle', note: 'Sin iniciar.' },
-    quota: { label: '7. Cuota Data API (search=100, videos=1)', state: 'idle', note: 'Pendiente de clave real; documentado en YOUTUBE_POC.md.' },
+    quota: { label: '7. Consultas de metadatos', state: 'idle', note: 'Pendiente de clave real; documentado en YOUTUBE_POC.md.' },
     policies: { label: '8. Políticas YouTube (player visible, branding, anuncios)', state: 'idle', note: 'Sin iniciar.' }
   });
 
@@ -52,6 +51,8 @@
   let shuffle = $state(false);
   let repeat = $state(false);
   let errorMessage = $state('');
+  let trackErrors = $state({});
+  let naturalNext = null;
 
   const dataApiReady = isDataApiConfigured();
 
@@ -95,37 +96,21 @@
   });
 
   // --- Validation 1: real metadata for the 5 songs via the Data API. ---
-  // search.list resolves title+artist -> videoId (prep cost: 100 units each);
-  // the PoC runs it live here only because the catalog has no YouTube ids yet.
   async function resolveCatalogSongs() {
-    setStep('metadata', 'running', 'Resolviendo las 5 canciones en la YouTube Data API…');
-    const resolved = [];
+    playlist = YOUTUBE_POC_SONGS.map(song => ({ ...song }));
+    setStep('metadata', 'running', 'Consultando metadatos de los cinco videos…');
+    let found = 0;
     try {
-      for (const song of YOUTUBE_POC_SONGS) {
-        const hit = await resolveVideoId(song.title, song.artist);
-        if (!hit) {
-          resolved.push({ ...song, videoId: null, unresolved: true });
-          continue;
-        }
-        // videos.list (1 unit) confirms embeddable + duration + region.
-        const details = await fetchVideoDetails(hit.videoId);
-        resolved.push({
-          ...song,
-          videoId: hit.videoId,
-          ytTitle: details?.title ?? hit.title,
-          channelTitle: details?.channelTitle ?? hit.channelTitle,
-          thumbnailUrl: details?.thumbnailUrl ?? hit.thumbnailUrl,
-          durationMs: details?.durationMs ?? 0,
-          embeddable: details?.embeddable ?? false,
-          regionRestriction: details?.regionRestriction ?? null
-        });
+      for (const [i, song] of YOUTUBE_POC_SONGS.entries()) {
+        const details = await fetchVideoDetails(song.videoId);
+        if (!details) continue;
+        playlist[i] = { ...song, ytTitle: details.title, channelTitle: details.channelTitle,
+          durationMs: details.durationMs };
+        found++;
       }
-      playlist = resolved;
-      const okCount = resolved.filter((s) => s.videoId).length;
-      setStep('metadata', okCount === resolved.length ? 'ok' : 'warn',
-        `${okCount}/${resolved.length} canciones con metadatos reales de la Data API.`);
-      setStep('quota', 'ok',
-        `Se gastaron ~${resolved.length * 101} unidades (search=100 + videos=1 por canción). En producción esto corre en preparación, no por visita.`);
+      setStep('metadata', found === playlist.length ? 'ok' : 'warn',
+        `${found}/${playlist.length} videos con metadatos de YouTube.`);
+      setStep('quota', 'ok', 'Cinco consultas videos.list. Sin búsquedas por visita.');
     } catch (error) {
       reportDataApiError(error);
     }
@@ -157,10 +142,6 @@
     const first = playlist[currentIndex];
     player = new YT.Player('youtube-poc-player', {
       videoId: first.videoId ?? undefined,
-      // host: fuerza el dominio de embed con cookies/estado correctos y, junto
-      // con la meta referrer-policy del <head>, evita el error 153/101 cuando
-      // dev corre en http y YouTube es https (el navegador puede cortar el
-      // Referer en el cruce http->https).
       host: 'https://www.youtube.com',
       // Validation 8: let YouTube control its own branding/ads/related. We do
       // NOT pass controls:0 to hide the player chrome; our buttons ADD to it,
@@ -187,7 +168,7 @@
     const iframe = player && typeof player.getIframe === 'function' ? player.getIframe() : null;
     if (iframe) iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     player.setVolume(volumePercent);
-    setStep('noauth', 'ok', 'Reproductor listo sin cuenta Google/YouTube (IFrame API).');
+    setStep('noauth', 'running', 'IFrame listo. Falta observar reproducción en la sesión sin cuenta.');
     setStep('policies', 'ok', 'Player de YouTube visible, con branding y anuncios; sin extraer audio ni bloquear anuncios.');
     durationMs = Math.round((player.getDuration() ?? 0) * 1000);
   }
@@ -198,14 +179,20 @@
     const state = event.data;
     if (state === YT.PlayerState.PLAYING) {
       isPlaying = true;
+      setStep('noauth', 'ok', 'YouTube inició el video. Verificar que la sesión esté sin cuenta.');
       durationMs = Math.round((player.getDuration() ?? 0) * 1000);
-      setStep('playback', 'ok', 'Reproducción completa del video embeddable en curso.');
+      setStep('playback', 'running', 'YouTube inició la reproducción.');
+      if (naturalNext === currentIndex) {
+        setStep('autoadvance', 'ok', 'La pista siguiente inició tras el final de la anterior.');
+        naturalNext = null;
+      }
       startPositionTimer();
     } else if (state === YT.PlayerState.PAUSED) {
       isPlaying = false;
     } else if (state === YT.PlayerState.ENDED) {
       isPlaying = false;
       stopPositionTimer();
+      setStep('playback', 'ok', 'YouTube informó el final del video.');
       handleTrackEnd(); // validation 5: auto-advance
     }
   }
@@ -215,23 +202,28 @@
   // 101 & 150 owner disallows embedding (and region-style blocks surface here).
   function onPlayerError(event) {
     const code = event.data;
-    let note;
-    if (code === 101 || code === 150) {
-      note = 'El propietario no permite incrustar este video (o está bloqueado por región). Se pasa al siguiente.';
-    } else if (code === 100) {
-      note = 'El video no existe o fue retirado. Se pasa al siguiente.';
-    } else if (code === 2) {
-      note = 'Id de video inválido.';
-    } else {
-      note = `Error del reproductor (código ${code}).`;
-    }
-    setStep('errors', 'warn', note);
+    const reasons = {
+      2: 'Identificador inválido.',
+      5: 'YouTube no pudo reproducir el video en HTML5.',
+      100: 'Video privado, retirado o inexistente.',
+      101: 'YouTube denegó la reproducción insertada.',
+      150: 'YouTube denegó la reproducción insertada.',
+      153: 'YouTube no pudo identificar la página que contiene el reproductor.'
+    };
+    const note = `YouTube ${code}: ${reasons[code] ?? 'Error del reproductor.'}`;
+    trackErrors[currentIndex] = note;
     errorMessage = note;
-    // Keep the experience moving: skip to the next playable video (validation 5+6).
-    handleTrackEnd();
+    isPlaying = false;
+    stopPositionTimer();
+    positionMs = 0;
+    naturalNext = null;
+    setStep('errors', 'warn', note);
+    setStep('playback', 'warn', note);
+    // A player identity error affects the page. For a track error, skip forward
+    // once, even with shuffle or repeat enabled. Keep the evidence in the list.
+    if (code !== 153 && hasNext) playAt(currentIndex + 1);
   }
 
-  // --- Validation 5: automatic transition when a track ends (or errors). ---
   function handleTrackEnd() {
     if (repeat) {
       playAt(currentIndex); // repeat the same track
@@ -243,11 +235,11 @@
     } else if (hasNext) {
       nextIndex = currentIndex + 1;
     } else {
-      setStep('autoadvance', 'ok', 'Fin de la lista (sin repetir).');
+      // No next track to validate at the end of this list.
       return;
     }
-    setStep('autoadvance', 'ok', `Transición automática a la canción ${nextIndex + 1}.`);
     playAt(nextIndex);
+    naturalNext = nextIndex;
   }
 
   function pickRandomOtherIndex() {
@@ -264,10 +256,11 @@
       setStep('errors', 'warn', 'Esa canción no tiene videoId resuelto; se omite.');
       return;
     }
+    naturalNext = null;
     currentIndex = index;
     errorMessage = '';
     player.loadVideoById(song.videoId); // loads AND starts playback
-    setStep('controls', 'ok', `Comando "cargar/reproducir" enviado (canción ${index + 1}).`);
+    setStep('controls', 'running', `Comando "cargar/reproducir" enviado (canción ${index + 1}).`);
   }
 
   function togglePlay() {
@@ -410,7 +403,7 @@
   {#if playlist.length}
     <table class="tracks">
       <thead>
-        <tr><th>#</th><th>Canción</th><th>Artista</th><th>Duración</th><th>videoId</th></tr>
+        <tr><th>#</th><th>Canción</th><th>Artista</th><th>Duración</th><th>videoId</th><th>Último error</th></tr>
       </thead>
       <tbody>
         {#each playlist as t, i (t.key)}
@@ -420,6 +413,9 @@
             <td>{t.artist}</td>
             <td>{t.durationMs ? formatDuration(t.durationMs) : '—'}</td>
             <td>{t.videoId ?? 'sin resolver'}</td>
+            <td>{#if trackErrors[i]}{trackErrors[i]}
+              <a href={'https://www.youtube.com/watch?v=' + t.videoId} target="_blank" rel="noopener">Ver en YouTube</a>
+            {:else}—{/if}</td>
           </tr>
         {/each}
       </tbody>
