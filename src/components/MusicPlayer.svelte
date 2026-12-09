@@ -1,316 +1,282 @@
 <script>
-  // Persistent full player (RF-06..RF-12). Stays mounted while the main view
+  // Persistent main player (RF-06..RF-12). Stays mounted while the main view
   // changes, so playback and controls survive navigation (RF-12).
   //
-  // Playback mechanism: the Spotify Web Playback SDK (owner-approved). The SDK
-  // turns this browser into a Spotify Connect device and produces the audio;
-  // full playback needs a Spotify PREMIUM account. When the account is not
-  // Premium (or the browser cannot run the SDK), the player degrades honestly
-  // to the documented Spotify EMBED fallback — it never fakes audio (RD-13).
+  // Playback mechanism: the YouTube IFrame Player API (owner-approved final
+  // architecture — see PROJECT_SPEC.md / YOUTUBE_POC.md). The IFrame plays the
+  // full video inside the page; the visitor needs NO Google/YouTube account,
+  // and YouTube keeps its own branding and ads. We NEVER hide the player, block
+  // ads or extract audio: our buttons ADD to YouTube's player, they do not
+  // replace it (YouTube policy).
   //
-  // Division of labor (the owner's hard rule, same as the PoC):
-  //   - Web Playback SDK: the in-browser audio device + togglePlay/setVolume.
-  //   - Web API (/me/player/*): transfer, play uris, shuffle, repeat, next/prev
-  //     through the app's own ordered list. A command returns an empty 204
-  //     body, so the player reads state back from the SDK before showing a
-  //     track as "playing".
+  // Division of labor (the owner's hard rule):
+  //   - IFrame Player API (no key, no login): the actual video playback plus
+  //     play/pause/seek/volume. We read live state from it, never assume it.
+  //   - shuffle and repeat: the IFrame API does NOT expose them, so the APP
+  //     keeps its OWN play order and repeat flag (RF-08/RF-11) and loads the
+  //     next videoId itself.
   import { onDestroy } from 'svelte';
-  import {
-    formatDuration,
-    getTokenForPlayer,
-    transferPlaybackTo,
-    startPlayback,
-    setShuffle,
-    setRepeat,
-    setVolumePercent,
-    SpotifyError
-  } from '../services/spotify.js';
-  import { loadWebPlaybackSdk } from '../lib/webPlaybackSdk.js';
+  import { formatDuration } from '../lib/youtube.js';
+  import { loadIframePlayerApi } from '../lib/iframePlayer.js';
 
-  // From App: the selected song, its live metadata (RF-05), the loading flag,
-  // the active collection's songs in order (for RF-08 prev/next), whether a
-  // Spotify session exists, and a callback to move the selection in App so the
-  // list highlight and the player stay in sync.
-  let {
-    song = null,
-    metadata = null,
-    loading = false,
-    collectionSongs = [],
-    connected = false,
-    onselectsong = null
-  } = $props();
+  // From App: the selected song, and the active collection's songs in order
+  // (the play context for prev/next and auto-advance), plus a callback to move
+  // the selection in App so the list highlight and the player stay in sync.
+  let { song = null, collectionSongs = [], onselectsong = null } = $props();
 
-  // --- SDK device lifecycle state ---
-  let player = null; // the Spotify.Player instance
-  let deviceId = $state(null); // the Connect device id the Web API targets
-  let sdkState = $state(null); // live SDK state (paused, position, duration, shuffle, repeat)
-  let positionTimer = null; // 1s poll so elapsed time advances between pushes
-  let deviceStarting = $state(false);
-
-  // --- UI state ---
+  // --- Player lifecycle state ---
+  let YT = null; // the window.YT namespace
+  let player = null; // the YT.Player instance
+  let playerReady = $state(false);
   let errorMessage = $state(''); // one readable line (RF-14)
-  let volumePercent = $state(80); // RF-10; mirrors the SDK volume (0..100)
-  let volumeSupported = $state(true); // some devices reject volume (RF-10)
-  // Fallback to the Spotify Embed when the SDK cannot stream (non-Premium or
-  // unsupported browser). The embed is the owner-approved reduced experience.
-  let useEmbed = $state(false);
 
-  const isVerified = $derived(song != null && song.verificationStatus === 'verified' && !!song.trackId);
-  const isPending = $derived(song != null && !isVerified);
+  // --- Live transport state, read from the IFrame API (never assumed). ---
+  let isPlaying = $state(false);
+  let positionMs = $state(0);
+  let durationMs = $state(0);
+  let volumePercent = $state(80);
+  let positionTimer = null;
 
-  // Only verified rows in the active collection can be played; this ordered
-  // list is the context for prev/next (RF-08). Shuffle stays OFF, so stepping
-  // follows this editorial order.
+  // --- App-owned modes (the IFrame API does not expose these). ---
+  let shuffle = $state(false); // RF-08: our own random order
+  let repeat = $state(false); // RF-11: repeat the current track
+  // When we auto-advance, we loadVideoById the next track ourselves; `playingKey`
+  // is the key the player was last told to play, so the UI can show what is
+  // actually sounding vs. what is merely selected.
+  let playingKey = $state(null);
+  // A shuffle "bag": keys already played this cycle, so shuffle visits each
+  // track once before repeating (clearer than pure random for a student).
+  let shuffleBag = [];
+
+  // Only embeddable rows can play. The YouTube catalog marks all rows
+  // embeddable: true, but we guard anyway so a future non-embeddable row is
+  // skipped honestly instead of showing a dead control.
   const playableSongs = $derived(
-    collectionSongs.filter((s) => s.verificationStatus === 'verified' && s.trackId)
+    collectionSongs.filter((s) => s.embeddable && s.videoId)
   );
+  const isPlayable = $derived(song != null && !!song.embeddable && !!song.videoId);
   const currentIndex = $derived(
     song ? playableSongs.findIndex((s) => s.key === song.key) : -1
   );
-  // RF-08 agreed behavior: STOP AT ENDS. No wrap-around; prev is disabled on
-  // the first playable track and next on the last. Documented in README.
-  const hasPrev = $derived(currentIndex > 0);
-  const hasNext = $derived(currentIndex >= 0 && currentIndex < playableSongs.length - 1);
-
-  // Live transport read from the SDK state (never assumed from a command).
-  const isPaused = $derived(sdkState ? sdkState.paused : true);
-  const positionMs = $derived(sdkState?.position ?? 0);
-  const durationMs = $derived(sdkState?.duration ?? (metadata?.durationMs ?? 0));
-  const shuffleOn = $derived(sdkState?.shuffle ?? false);
-  // SDK repeat_mode: 0 off, 1 context, 2 track. Show the ACTUAL mode (RF-11).
-  const repeatMode = $derived(sdkState?.repeat_mode ?? 0);
-  const repeatLabel = $derived(
-    repeatMode === 2 ? 'Repetir pista' : repeatMode === 1 ? 'Repetir lista' : 'Repetir: off'
+  // RF-08 agreed behavior: STOP AT ENDS in ordered mode. No wrap-around; prev
+  // is disabled on the first playable track and next on the last. Shuffle picks
+  // any other track, so prev/next stay enabled while more remain in the bag.
+  const hasPrev = $derived(shuffle ? playableSongs.length > 1 : currentIndex > 0);
+  const hasNext = $derived(
+    shuffle
+      ? playableSongs.length > 1
+      : currentIndex >= 0 && currentIndex < playableSongs.length - 1
   );
-  // The device/output name the SDK reports; shown next to the track (spec UI).
-  const deviceReady = $derived(deviceId != null);
 
-  // --- Device lifecycle -----------------------------------------------------
+  // --- Player construction -------------------------------------------------
 
-  // Start the SDK device on demand (first play). Loads the SDK script once,
-  // creates the Player, wires state + error listeners, and connects. Resolves
-  // when a device_id is ready, or throws a readable reason for the fallback.
-  async function ensureDevice() {
-    if (deviceId) return deviceId;
-    if (deviceStarting) {
-      // Another call is already starting it; wait for that one to finish.
-      return await waitForDevice();
-    }
-    deviceStarting = true;
+  // Build the IFrame player once, on the first play. It needs a DOM target, so
+  // we create it lazily and then reuse it for every later track.
+  async function ensurePlayer() {
+    if (player) return player;
     errorMessage = '';
     try {
-      const Spotify = await loadWebPlaybackSdk();
-      player = new Spotify.Player({
-        name: 'Espotifi — Reproductor diciembre',
-        // The SDK asks for a token here; hand it the shared PKCE access token.
-        getOAuthToken: (cb) => {
-          getTokenForPlayer()
-            .then(cb)
-            .catch(() => {
-              errorMessage = 'Tu sesión de Spotify expiró. Vuelve a conectar.';
-            });
-        },
-        volume: volumePercent / 100
-      });
-
-      player.addListener('ready', ({ device_id }) => {
-        deviceId = device_id;
-      });
-      player.addListener('not_ready', () => {
-        // The device went offline (e.g. network drop); offer the embed so the
-        // listener can keep hearing the track (RF-14 interrupted connection).
-        errorMessage = 'Se perdió la conexión con el reproductor. Usa el reproductor incrustado o vuelve a intentar.';
-      });
-      player.addListener('initialization_error', ({ message }) => {
-        failToEmbed(`No se pudo inicializar el reproductor: ${message}`);
-      });
-      player.addListener('authentication_error', () => {
-        errorMessage = 'Spotify rechazó la sesión del reproductor. Vuelve a conectar.';
-      });
-      player.addListener('account_error', () => {
-        // The non-Premium signal: the SDK cannot stream. Fall back to the embed
-        // (documented reduced controls), never fake audio (RD-13).
-        failToEmbed('Tu cuenta no es Premium: usamos el reproductor incrustado de Spotify (controles reducidos).');
-      });
-      player.addListener('playback_error', ({ message }) => {
-        errorMessage = `Error de reproducción: ${message}`;
-      });
-      // Live state drives transport labels, progress and shuffle/repeat (RF-07/09/11/12).
-      player.addListener('player_state_changed', (state) => {
-        sdkState = state;
-      });
-
-      const ok = await player.connect();
-      if (!ok) {
-        failToEmbed('El navegador o la cuenta no permiten el reproductor en la web. Usamos el reproductor incrustado.');
-        return null;
-      }
-      return await waitForDevice();
+      YT = await loadIframePlayerApi();
     } catch (error) {
-      failToEmbed(error?.message ?? 'No se pudo iniciar el reproductor.');
+      errorMessage = error.message;
       return null;
-    } finally {
-      deviceStarting = false;
+    }
+    player = new YT.Player('youtube-main-player', {
+      host: 'https://www.youtube.com',
+      // Policy: we do NOT pass controls:0 or hide YouTube's chrome. Our buttons
+      // add to the player; YouTube keeps branding and ads.
+      playerVars: {
+        playsinline: 1,
+        rel: 0,
+        origin: window.location.origin
+      },
+      events: {
+        onReady: onPlayerReady,
+        onStateChange: onPlayerStateChange,
+        onError: onPlayerError
+      }
+    });
+    return player;
+  }
+
+  function onPlayerReady() {
+    playerReady = true;
+    // Reinforce the referrer policy on the generated iframe (the <head> meta is
+    // the primary control). Sends the origin cross-origin without downgrading.
+    const iframe = player?.getIframe?.() ?? null;
+    if (iframe) iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    player.setVolume(volumePercent);
+    // If a song was selected before the player existed, start it now.
+    if (song && isPlayable) loadCurrent();
+  }
+
+  // YT states: -1 unstarted, 0 ended, 1 playing, 2 paused, 3 buffering, 5 cued.
+  function onPlayerStateChange(event) {
+    const state = event.data;
+    if (state === YT.PlayerState.PLAYING) {
+      isPlaying = true;
+      durationMs = Math.round((player.getDuration() ?? 0) * 1000);
+      startPositionTimer();
+    } else if (state === YT.PlayerState.PAUSED) {
+      isPlaying = false;
+    } else if (state === YT.PlayerState.ENDED) {
+      isPlaying = false;
+      stopPositionTimer();
+      handleTrackEnd(); // RF-11/RF-08: repeat, shuffle or advance in order.
     }
   }
 
-  // Poll briefly for the 'ready' device id after connect() resolves.
-  function waitForDevice() {
-    return new Promise((resolve) => {
-      const started = Date.now();
-      const check = () => {
-        if (deviceId) return resolve(deviceId);
-        if (Date.now() - started > 10_000) return resolve(null); // give up after 10s
-        setTimeout(check, 150);
-      };
-      check();
-    });
-  }
-
-  // Switch to the owner-approved Embed fallback with a readable reason (RF-14).
-  function failToEmbed(reason) {
-    useEmbed = true;
-    errorMessage = reason;
+  // RF-14 — playback errors. YT codes: 2 invalid id, 5 HTML5 error, 100 removed,
+  // 101 & 150 embedding disallowed (region blocks surface here too).
+  function onPlayerError(event) {
+    const code = event.data;
+    const reasons = {
+      2: 'Identificador de video inválido.',
+      5: 'YouTube no pudo reproducir el video en este navegador.',
+      100: 'El video es privado, fue retirado o no existe.',
+      101: 'El dueño del video no permite reproducirlo insertado.',
+      150: 'El dueño del video no permite reproducirlo insertado.',
+      153: 'YouTube no pudo identificar la página del reproductor.'
+    };
+    errorMessage = `YouTube ${code}: ${reasons[code] ?? 'Error del reproductor.'}`;
+    isPlaying = false;
     stopPositionTimer();
+    positionMs = 0;
+    // Skip forward once so one bad video does not stall the list; keep the
+    // message visible. A page-identity error (153) is not per-track, so stop.
+    if (code !== 153 && hasNext) goNext();
   }
 
   // --- Transport commands ---------------------------------------------------
 
-  // RF-06 — play the selected verified track on the SDK device. Starts the
-  // whole active collection (in order) as the context so next/prev work, and
-  // positions it at the selected track by its offset.
-  async function playSelected() {
-    if (!isVerified) return;
-    if (!connected) {
-      errorMessage = 'Conéctate con Spotify para reproducir.';
-      return;
-    }
-    const id = await ensureDevice();
-    if (!id) return; // ensureDevice already set the error / embed fallback
-
-    const uris = playableSongs.map((s) => `spotify:track:${s.trackId}`);
-    const startAt = currentIndex >= 0 ? currentIndex : 0;
-    // Reorder so the selected track is first: startPlayback takes uris, and
-    // keeping the rest after it preserves the collection order for next/prev.
-    const ordered = uris.slice(startAt).concat(uris.slice(0, startAt));
+  // Load and start the currently selected song on the player (RF-06). Autoplay
+  // is subject to a user gesture and a possible pre-roll ad, both controlled by
+  // YouTube; we only issue the command.
+  async function loadCurrent() {
+    if (!isPlayable) return;
+    const p = await ensurePlayer();
+    if (!p || !playerReady) return; // onPlayerReady will call loadCurrent later
     errorMessage = '';
-    try {
-      await transferPlaybackTo(id, false); // move control here, stay paused
-      await setShuffle(id, false); // RF-08: shuffle OFF for ordered stepping
-      await startPlayback(id, ordered); // RF-06: play from the selected track
-      startPositionTimer();
-    } catch (error) {
-      handleCommandError(error);
-    }
+    playingKey = song.key;
+    player.loadVideoById(song.videoId); // loads AND starts playback
   }
 
-  // RF-07 — pause / resume. Prefer the SDK's togglePlay (low latency, no
-  // device id needed); read the resulting state back before trusting it.
+  // The play button: start the selection if nothing is playing, else pause/resume.
   async function togglePlay() {
-    if (useEmbed) return;
-    if (!deviceId) {
-      // Nothing playing yet: treat the play button as "play the selection".
-      await playSelected();
+    if (!isPlayable) return;
+    const p = await ensurePlayer();
+    if (!p) return;
+    if (!playerReady) return; // onPlayerReady starts it once ready
+    // If the player is on a different track than the selection, (re)load it.
+    if (playingKey !== song.key) {
+      loadCurrent();
       return;
     }
-    errorMessage = '';
-    try {
-      await player.togglePlay();
-    } catch (error) {
-      handleCommandError(error);
-    }
-  }
-
-  // RF-08 — previous / next through the active collection, stop at ends.
-  async function goPrev() {
-    if (!hasPrev) return;
-    selectAndPlay(playableSongs[currentIndex - 1]);
-  }
-  async function goNext() {
-    if (!hasNext) return;
-    selectAndPlay(playableSongs[currentIndex + 1]);
-  }
-
-  // Move the App selection (keeps the list highlight + metadata in sync) and
-  // play it. A microtask lets the new song/metadata props flow in first.
-  function selectAndPlay(target) {
-    onselectsong?.(target);
-    queueMicrotask(() => playSelected());
-  }
-
-  // RF-09 — seek within the current track.
-  async function doSeek(event) {
-    if (useEmbed || !player) return;
-    const ms = Number(event.target.value);
-    try {
-      await player.seek(ms);
-    } catch (error) {
-      handleCommandError(error);
-    }
-  }
-
-  // RF-10 — volume. The SDK's setVolume(0..1) is the primary path; some
-  // devices reject it (reported here), which the UI then explains.
-  async function changeVolume(event) {
-    const percent = Number(event.target.value);
-    volumePercent = percent;
-    if (useEmbed || !player) return;
-    try {
-      await player.setVolume(percent / 100);
-      volumeSupported = true;
-    } catch {
-      // The device does not allow app-controlled volume (RF-10 limitation).
-      volumeSupported = false;
-    }
-  }
-
-  // RF-11 — cycle repeat off -> list -> track, then show the real mode read
-  // back from the SDK state (set*/shuffle commands have empty 204 bodies).
-  async function cycleRepeat() {
-    if (useEmbed || !deviceId) return;
-    const next = repeatMode === 0 ? 'context' : repeatMode === 1 ? 'track' : 'off';
-    try {
-      await setRepeat(deviceId, next);
-    } catch (error) {
-      handleCommandError(error);
-    }
-  }
-
-  // RF-11 — toggle shuffle; the label shows the ACTUAL mode from state.
-  async function toggleShuffle() {
-    if (useEmbed || !deviceId) return;
-    try {
-      await setShuffle(deviceId, !shuffleOn);
-    } catch (error) {
-      handleCommandError(error);
-    }
-  }
-
-  // Translate a SpotifyError kind to a readable line; the subscription case
-  // (non-Premium) falls back to the embed instead of showing a dead control.
-  function handleCommandError(error) {
-    const kind = error instanceof SpotifyError ? error.kind : 'unknown';
-    if (kind === 'subscription') {
-      failToEmbed('Tu cuenta no es Premium: usamos el reproductor incrustado de Spotify (controles reducidos).');
-    } else if (kind === 'expired') {
-      errorMessage = 'Tu sesión de Spotify expiró. Vuelve a conectar.';
-    } else if (kind === 'rate_limit') {
-      errorMessage = `Spotify está limitando las solicitudes. Reintenta en ${error.retryAfter} s.`;
-    } else if (kind === 'no_device') {
-      errorMessage = 'No hay un dispositivo de reproducción activo. Pulsa reproducir para iniciar el de esta app.';
+    if (isPlaying) {
+      player.pauseVideo();
     } else {
-      errorMessage = error?.message ?? 'Spotify rechazó la solicitud de reproducción.';
+      player.playVideo();
     }
   }
 
-  // RF-09 — poll position every second so elapsed time advances between the
-  // SDK's state pushes (it only pushes on changes).
+  // RF-08 — previous / next through the play context. Ordered mode steps the
+  // collection and stops at the ends; shuffle picks another track at random.
+  function goPrev() {
+    if (!hasPrev) return;
+    if (shuffle) {
+      selectAndPlay(pickShuffleTarget());
+    } else {
+      selectAndPlay(playableSongs[currentIndex - 1]);
+    }
+  }
+  function goNext() {
+    if (!hasNext) return;
+    if (shuffle) {
+      selectAndPlay(pickShuffleTarget());
+    } else {
+      selectAndPlay(playableSongs[currentIndex + 1]);
+    }
+  }
+
+  // Move the App selection (keeps the list highlight in sync) and play it. The
+  // selection flows back in as the `song` prop; a microtask lets it arrive
+  // before we read it in loadCurrent.
+  function selectAndPlay(target) {
+    if (!target) return;
+    onselectsong?.(target);
+    queueMicrotask(() => loadCurrent());
+  }
+
+  // RF-06/RF-11/RF-08 — what to do when a track ends on its own.
+  function handleTrackEnd() {
+    if (repeat) {
+      // Repeat the current track.
+      if (player && song?.videoId) {
+        player.seekTo(0, true);
+        player.playVideo();
+      }
+      return;
+    }
+    if (shuffle) {
+      const target = pickShuffleTarget();
+      if (target) selectAndPlay(target);
+      return;
+    }
+    // Ordered: advance to the next track, stop at the end of the list.
+    if (hasNext) selectAndPlay(playableSongs[currentIndex + 1]);
+  }
+
+  // Shuffle order (RF-08), app-owned: pick a track not yet played this cycle so
+  // every song plays once before any repeats. Reset the bag when it empties.
+  function pickShuffleTarget() {
+    if (playableSongs.length === 0) return null;
+    if (playableSongs.length === 1) return playableSongs[0];
+    const remaining = playableSongs.filter(
+      (s) => s.key !== song?.key && !shuffleBag.includes(s.key)
+    );
+    const pool = remaining.length > 0 ? remaining : playableSongs.filter((s) => s.key !== song?.key);
+    if (remaining.length === 0) shuffleBag = []; // cycle done; start a new one
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    shuffleBag = [...shuffleBag, pick.key];
+    return pick;
+  }
+
+  // RF-09 — seek within the current track (the range is in ms; the API seeks
+  // in seconds).
+  function doSeek(event) {
+    if (!playerReady) return;
+    const ms = Number(event.target.value);
+    player.seekTo(ms / 1000, true);
+    positionMs = ms;
+  }
+
+  // RF-10 — volume. setVolume takes 0..100. KNOWN LIMITATION: the IFrame API's
+  // setVolume has no effect on iOS Safari (the device controls volume there);
+  // we do not fake it — the control simply has no effect on iOS.
+  function changeVolume(event) {
+    volumePercent = Number(event.target.value);
+    if (playerReady) player.setVolume(volumePercent);
+  }
+
+  // RF-08 — toggle app-owned shuffle. Resets the shuffle bag so a fresh cycle
+  // visits every track once.
+  function toggleShuffle() {
+    shuffle = !shuffle;
+    shuffleBag = [];
+  }
+
+  // RF-11 — toggle app-owned repeat (repeat the current track on end).
+  function toggleRepeat() {
+    repeat = !repeat;
+  }
+
+  // RF-09 — poll position each second; the IFrame API has no "position changed"
+  // event, so we read getCurrentTime while playing.
   function startPositionTimer() {
     stopPositionTimer();
-    positionTimer = setInterval(async () => {
-      if (player) {
-        const state = await player.getCurrentState();
-        if (state) sdkState = state;
+    positionTimer = setInterval(() => {
+      if (player?.getCurrentTime) {
+        positionMs = Math.round(player.getCurrentTime() * 1000);
       }
     }, 1000);
   }
@@ -323,42 +289,33 @@
 
   onDestroy(() => {
     stopPositionTimer();
-    if (player) player.disconnect(); // release the Connect device
+    if (player?.destroy) player.destroy();
   });
 
-  // The track name the SDK reports it is actually playing (not the mere
-  // selection), so the UI can distinguish selected vs. sounding (spec UI).
-  const sdkTrackName = $derived(sdkState?.track_window?.current_track?.name ?? null);
+  // What is actually sounding vs. what is merely selected.
+  const sounding = $derived(playingKey != null && playingKey === song?.key);
 </script>
 
 <footer class="player" aria-label="Reproductor">
   <div class="now-playing">
-    <!-- Reserve artwork space so the layout holds when no cover is loaded.
-         Album art comes from Spotify and is shown with its own attribution. -->
-    <span class="art" aria-hidden={metadata?.artworkUrl ? undefined : 'true'}>
-      {#if metadata?.artworkUrl}
-        <img src={metadata.artworkUrl} alt={`Portada de ${metadata.album}`} />
-      {/if}
-    </span>
+    <!-- The real YouTube player, visible and unobstructed (policy). YouTube
+         keeps its branding and ads; our controls below add to it. -->
+    <div class="player-frame">
+      <div id="youtube-main-player"></div>
+    </div>
 
     <div class="info">
       {#if song}
-        <span class="title">{metadata?.title ?? song.title}</span>
-        <span class="artist">{metadata?.artist ?? song.artist}</span>
-
-        {#if loading}
-          <span class="note" role="status">Cargando información…</span>
-        {:else if metadata}
-          <span class="meta-line">
-            {metadata.album}{#if metadata.durationMs} · {formatDuration(metadata.durationMs)}{/if}
-          </span>
-          <span class="attribution">Datos y portada vía Spotify</span>
-        {:else if isPending}
-          <span class="pending" role="status">Pendiente de verificación</span>
-        {/if}
-
-        {#if deviceReady && sdkTrackName}
-          <span class="device-line">Sonando en: Espotifi (este navegador) · {sdkTrackName}</span>
+        <span class="title">{song.title}</span>
+        <span class="artist">{song.artist}</span>
+        {#if isPlayable}
+          {#if sounding}
+            <span class="device-line" role="status">Reproduciendo en YouTube</span>
+          {:else}
+            <span class="device-line">Pulsa reproducir para verlo en YouTube</span>
+          {/if}
+        {:else}
+          <span class="pending" role="status">Esta canción no está disponible para reproducir.</span>
         {/if}
       {:else}
         <span class="title placeholder">Sin selección</span>
@@ -372,86 +329,65 @@
       <span class="player-error" role="status">{errorMessage}</span>
     {/if}
 
-    {#if useEmbed && isVerified}
-      <!-- RF-14 fallback: owner-approved Spotify Embed. Reduced controls
-           (Spotify's own iframe); no custom seek/volume/shuffle/repeat here,
-           and no faked audio. The embed plays a 30s preview without Premium. -->
-      <iframe
-        class="embed"
-        title={`Reproductor de Spotify para ${metadata?.title ?? song.title}`}
-        src={`https://open.spotify.com/embed/track/${song.trackId}`}
-        width="300"
-        height="80"
-        frameborder="0"
-        allow="encrypted-media"
-      ></iframe>
-      <span class="deferred-note">Reproductor incrustado de Spotify (controles reducidos).</span>
-    {:else}
-      <div class="controls" role="group" aria-label="Controles de reproducción">
-        <button class="control" aria-label="Anterior" onclick={goPrev} disabled={!hasPrev || !isVerified}>⏮</button>
-        <button
-          class="control play"
-          aria-label={isPaused ? 'Reproducir' : 'Pausar'}
-          onclick={togglePlay}
-          disabled={!isVerified || !connected}
-        >{isPaused ? '▶' : '⏸'}</button>
-        <button class="control" aria-label="Siguiente" onclick={goNext} disabled={!hasNext || !isVerified}>⏭</button>
-      </div>
+    <div class="controls" role="group" aria-label="Controles de reproducción">
+      <button class="control" aria-label="Anterior" onclick={goPrev} disabled={!hasPrev || !isPlayable}>⏮</button>
+      <button
+        class="control play"
+        aria-label={isPlaying ? 'Pausar' : 'Reproducir'}
+        onclick={togglePlay}
+        disabled={!isPlayable}
+      >{isPlaying ? '⏸' : '▶'}</button>
+      <button class="control" aria-label="Siguiente" onclick={goNext} disabled={!hasNext || !isPlayable}>⏭</button>
+    </div>
 
-      <div class="progress">
-        <span class="time" aria-hidden="true">{formatDuration(positionMs)}</span>
-        <label class="seek">
-          <span class="sr-only">Posición de reproducción</span>
-          <input
-            type="range"
-            min="0"
-            max={durationMs || 1}
-            value={positionMs}
-            onchange={doSeek}
-            disabled={!deviceReady}
-            aria-label="Posición de reproducción"
-          />
-        </label>
-        <span class="time" aria-hidden="true">{formatDuration(durationMs)}</span>
-      </div>
+    <div class="progress">
+      <span class="time" aria-hidden="true">{formatDuration(positionMs)}</span>
+      <label class="seek">
+        <span class="sr-only">Posición de reproducción</span>
+        <input
+          type="range"
+          min="0"
+          max={durationMs || 1}
+          value={positionMs}
+          onchange={doSeek}
+          disabled={!playerReady}
+          aria-label="Posición de reproducción"
+        />
+      </label>
+      <span class="time" aria-hidden="true">{formatDuration(durationMs)}</span>
+    </div>
 
-      <div class="modes" role="group" aria-label="Modos de reproducción">
-        <button
-          class="mode"
-          class:active={shuffleOn}
-          aria-pressed={shuffleOn}
-          onclick={toggleShuffle}
-          disabled={!deviceReady}
-        >{shuffleOn ? 'Aleatorio: on' : 'Aleatorio: off'}</button>
-        <button
-          class="mode"
-          class:active={repeatMode !== 0}
-          aria-pressed={repeatMode !== 0}
-          onclick={cycleRepeat}
-          disabled={!deviceReady}
-        >{repeatLabel}</button>
-        <label class="volume">
-          <span class="sr-only">Volumen</span>
-          <input
-            type="range"
-            min="0"
-            max="100"
-            value={volumePercent}
-            oninput={changeVolume}
-            disabled={!deviceReady || !volumeSupported}
-            aria-label="Volumen"
-          />
-        </label>
-      </div>
+    <div class="modes" role="group" aria-label="Modos de reproducción">
+      <button
+        class="mode"
+        class:active={shuffle}
+        aria-pressed={shuffle}
+        onclick={toggleShuffle}
+      >{shuffle ? 'Aleatorio: on' : 'Aleatorio: off'}</button>
+      <button
+        class="mode"
+        class:active={repeat}
+        aria-pressed={repeat}
+        onclick={toggleRepeat}
+      >{repeat ? 'Repetir pista: on' : 'Repetir pista: off'}</button>
+      <label class="volume">
+        <span class="sr-only">Volumen</span>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={volumePercent}
+          oninput={changeVolume}
+          disabled={!playerReady}
+          aria-label="Volumen"
+        />
+      </label>
+    </div>
 
-      {#if deviceReady && !volumeSupported}
-        <span class="deferred-note">Este dispositivo no permite controlar el volumen desde la app.</span>
-      {:else if !isVerified && song}
-        <span class="deferred-note">Esta grabación está pendiente de verificación; aún no se puede reproducir.</span>
-      {:else if !connected}
-        <span class="deferred-note">Conéctate con Spotify para reproducir.</span>
-      {/if}
-    {/if}
+    <span class="deferred-note">
+      En iPhone/iPad el volumen se controla desde el dispositivo (YouTube no
+      permite ajustarlo desde la app).
+    </span>
   </div>
 </footer>
 
@@ -475,19 +411,21 @@
     min-width: 0;
   }
 
-  .art {
-    width: 48px;
-    height: 48px;
-    border-radius: 0.35rem;
-    background: var(--art-reserve);
+  /* The YouTube player, kept visible as a small 16:9 frame (policy: never
+     hidden or obstructed). It fills with the <iframe> once a track plays. */
+  .player-frame {
+    width: 220px;
+    aspect-ratio: 16 / 9;
     flex: none;
+    background: #000;
+    border-radius: 0.35rem;
     overflow: hidden;
   }
 
-  .art img {
+  .player-frame :global(iframe) {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    border: 0;
     display: block;
   }
 
@@ -511,12 +449,6 @@
     text-overflow: ellipsis;
   }
 
-  .meta-line {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-
-  .attribution,
   .device-line {
     font-size: 0.7rem;
     color: var(--text-muted);
@@ -524,11 +456,6 @@
 
   .placeholder {
     color: var(--text-muted);
-  }
-
-  .note {
-    color: var(--text-muted);
-    font-size: 0.75rem;
   }
 
   .pending {
@@ -619,22 +546,12 @@
     color: var(--accent);
   }
 
-  .mode:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
   .volume {
     width: 90px;
   }
 
   .volume input {
     width: 100%;
-  }
-
-  .embed {
-    border-radius: 0.5rem;
-    max-width: 100%;
   }
 
   .deferred-note {

@@ -159,8 +159,8 @@ export function parseIsoDuration(iso) {
   return ((hours * 60 + minutes) * 60 + seconds) * 1000;
 }
 
-// mm:ss (or h:mm:ss) for the progress display. Matches the Spotify player's
-// formatDuration so the UI reads the same everywhere.
+// mm:ss (or h:mm:ss) for the progress display, so the player reads the same
+// time format everywhere.
 export function formatDuration(ms) {
   if (!ms || ms < 0) return '0:00';
   const totalSeconds = Math.floor(ms / 1000);

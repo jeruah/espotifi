@@ -1,12 +1,7 @@
 <script>
-  // Track list. One row per curated entry. Unresolved recordings are clearly
-  // labeled "Pendiente de verificación" and cannot be selected for playback,
-  // since real playback needs a verified Spotify track id (RF-02).
+  // Track list. One row per curated entry. Every row in the YouTube catalog is
+  // embeddable, so each is playable; clicking a row selects it for the player.
   let { songs = [], selectedKey = null, onselectsong } = $props();
-
-  function isPending(song) {
-    return song.verificationStatus !== 'verified';
-  }
 </script>
 
 <ul class="song-list" aria-label="Grabaciones">
@@ -22,13 +17,6 @@
         <span class="meta">
           <span class="title">{song.title}</span>
           <span class="artist">{song.artist}</span>
-        </span>
-        <span class="status">
-          {#if isPending(song)}
-            <span class="pending">Pendiente de verificación</span>
-          {:else}
-            <span class="verified">Verificado</span>
-          {/if}
         </span>
       </button>
     </li>
@@ -47,7 +35,7 @@
   .row {
     width: 100%;
     display: grid;
-    grid-template-columns: 48px 1fr auto;
+    grid-template-columns: 48px 1fr;
     align-items: center;
     gap: 0.75rem;
     padding: 0.5rem 0.75rem;
@@ -91,19 +79,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-
-  .status {
-    font-size: 0.75rem;
-    white-space: nowrap;
-  }
-
-  .pending {
-    color: var(--warn-text);
-  }
-
-  .verified {
-    color: var(--ok-text);
   }
 
   /* Selected row marked by a left bar and weight as well as background. */

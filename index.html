@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!--
       Referrer-policy: hace que el navegador SÍ mande el origin como Referer a
-      YouTube (https). En dev servimos http://127.0.0.1:5173 y YouTube es https;
+      YouTube (https). En dev servimos http://localhost:5173 y YouTube es https;
       la política por defecto del navegador ("no-referrer-when-downgrade" o más
       estricta) CORTA el Referer en el cruce http->https, y el embed devuelve
       error 101/150/153 aunque la Data API diga que el video es embebible.

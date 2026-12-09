@@ -1,14 +1,15 @@
 <script>
-  // YouTube playback proof-of-concept (PROPOSED architecture — see YOUTUBE_POC.md).
+  // YouTube playback diagnostics route (#youtube) — see YOUTUBE_POC.md.
   //
-  // It is a SEPARATE route/component; it does NOT touch the Spotify player.
-  // It exercises eight validations against the REAL YouTube IFrame Player API
-  // and the REAL YouTube Data API v3. There is no Data API key in this build
-  // environment, so the metadata/quota validations (1 and 7) cannot run here;
-  // the component codes them correctly against the env key and says clearly
-  // when the key is missing — it never invents videoIds or API responses.
+  // It is a SEPARATE route/component kept for reference; the MAIN app player
+  // (MusicPlayer.svelte) is the real YouTube player now. This route exercises
+  // eight validations against the REAL YouTube IFrame Player API and the REAL
+  // YouTube Data API v3. Without a Data API key the metadata/quota validations
+  // (1 and 7) cannot run here; the component codes them correctly against the
+  // env key and says clearly when the key is missing — it never invents
+  // videoIds or API responses.
   //
-  // Division of labor (the owner's hard rule, mirroring the Spotify PoC):
+  // Division of labor (the owner's hard rule):
   //   - Data API v3 (key): metadata only — search.list / videos.list. Expensive
   //     search runs in catalog PREPARATION, not per visit (validation 7).
   //   - IFrame Player API (no key, no login): the actual video playback. Our
