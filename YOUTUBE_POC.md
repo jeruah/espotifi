@@ -62,9 +62,16 @@ no OAuth. Because it is visible it **must be restricted** in the Google Cloud
 console, and it must **never** be an unrestricted key:
 
 - **Application restriction → HTTP referrers:** add your exact origins, e.g.
-  `http://127.0.0.1:5173/*` for local dev and `https://your-domain/*` for
+  `http://localhost:5173/*` for local dev and `https://your-domain/*` for
   production.
 - **API restriction:** restrict the key to **YouTube Data API v3** only.
+
+> **Host: usar `localhost`, no `127.0.0.1`.** Google/YouTube **rechaza** el
+> referrer desde `127.0.0.1` pero **sí** lo acepta desde `localhost`. Con el
+> referrer `http://localhost:5173/*` en la API Key, el embed de YouTube
+> reproduce. Por eso el dev server se sirve en **http://localhost:5173**
+> (`vite.config.js`, host `localhost`, puerto 5173, strictPort). La API Key
+> debe tener `http://localhost:5173/*` como referrer permitido.
 
 The build was audited: `dist/` contains only the literal `VITE_YOUTUBE_API_KEY`
 lookup, no real key value, and no Google `AIza…` string.
