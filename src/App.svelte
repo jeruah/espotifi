@@ -1,8 +1,8 @@
 <script>
-  // Root component. Owns navigation, the active collection, the search query,
-  // the selected song, the Spotify session and the fetched metadata. The player
-  // stays mounted here so it survives view changes (RF-12).
-  import { onMount } from 'svelte';
+  // Root component. Owns navigation, the active collection, the search query and
+  // the selected song. The player stays mounted here so it survives view
+  // changes (RF-12). Playback is YouTube (IFrame Player); there is no login —
+  // the visitor needs no account to browse or watch.
   import Sidebar from './components/Sidebar.svelte';
   import Home from './components/Home.svelte';
   import Playlist from './components/Playlist.svelte';
@@ -10,30 +10,17 @@
   import { COLLECTIONS, songsForCollection } from './data/collections.js';
   import { highlightedCollectionId } from './lib/dateHighlight.js';
   import { filterSongs } from './lib/search.js';
-  import {
-    connect,
-    disconnect,
-    getTrack,
-    handleRedirectCallback,
-    isConfigured,
-    isConnected,
-    PLAYBACK_SCOPES
-  } from './services/spotify.js';
 
   // view is either 'home' or a collection id. selectedSong is the chosen entry.
   let view = $state('home');
   let searchQuery = $state('');
   let selectedSong = $state(null);
+  // The play context: the ordered list the SOUNDING song belongs to, used by
+  // the player for prev/next and auto-advance. It is set when a song is picked
+  // from a list and then stays fixed, so playback survives a view change (the
+  // player must not follow the visible playlist — that was bug 2).
+  let playContext = $state([]);
   let navOpen = $state(false);
-
-  // Spotify session and the metadata for the selected verified track (RF-05).
-  let connected = $state(false);
-  let configured = $state(false);
-  let trackMetadata = $state(null);
-  let metadataLoading = $state(false);
-  // A single human-readable error line drives the recovery affordance (RF-14).
-  let errorMessage = $state('');
-  let canReconnect = $state(false);
 
   // The collection to feature on home today, in Bogota time (RF-13).
   const highlightedId = highlightedCollectionId();
@@ -43,23 +30,6 @@
   );
   const collectionSongs = $derived(view === 'home' ? [] : songsForCollection(view));
   const visibleSongs = $derived(filterSongs(collectionSongs, searchQuery));
-
-  // On start, finish any OAuth redirect, then read whether we have a session.
-  onMount(async () => {
-    configured = isConfigured();
-    try {
-      const outcome = await handleRedirectCallback();
-      if (outcome === 'denied') {
-        errorMessage = 'Cancelaste la conexión con Spotify. Puedes volver a conectar cuando quieras.';
-        canReconnect = true;
-      }
-    } catch (error) {
-      // A failed exchange or bad state: show recovery, keep browsing available.
-      errorMessage = error.message;
-      canReconnect = true;
-    }
-    connected = isConnected();
-  });
 
   function openCollection(collectionId) {
     view = collectionId;
@@ -73,55 +43,24 @@
     navOpen = false;
   }
 
-  // Selecting a song keeps the player in sync. Only a verified track triggers a
-  // live metadata request (RF-05); pending rows stay browsable with no fetch.
-  async function selectSong(song) {
+  // Selecting a song updates the player's target; the YouTube player reads the
+  // videoId from the selection itself (no login, no live metadata fetch — the
+  // catalog already carries title, artist and videoId).
+  //
+  // `contextSongs` is the list the pick came from (the whole collection). When
+  // a visitor clicks a row we pass it, so prev/next and auto-advance walk that
+  // collection even after the view changes. The player's own prev/next call
+  // this WITHOUT a context (undefined) to move inside the current context, so
+  // we only replace the context when a fresh list gives us one.
+  function selectSong(song, contextSongs) {
     selectedSong = song;
-    trackMetadata = null;
-    errorMessage = '';
-    canReconnect = false;
-
-    if (song.verificationStatus !== 'verified' || !song.trackId) return;
-
-    if (!connected) {
-      errorMessage = 'Conéctate con Spotify para ver la información en vivo de la grabación.';
-      canReconnect = true;
-      return;
-    }
-
-    metadataLoading = true;
-    try {
-      trackMetadata = await getTrack(song.trackId);
-    } catch (error) {
-      errorMessage = error.message;
-      // 'expired' and 'denied' are the cases a reconnect fixes.
-      canReconnect = error.kind === 'expired' || error.kind === 'denied';
-      if (error.kind === 'expired') connected = false;
-    } finally {
-      metadataLoading = false;
-    }
+    if (contextSongs) playContext = contextSongs;
   }
 
-  async function handleConnect() {
-    errorMessage = '';
-    canReconnect = false;
-    try {
-      // The full player needs streaming + player-control permissions, so the
-      // main app now logs in with PLAYBACK_SCOPES (RF-06..RF-12). Metadata
-      // (RF-05) works under the same session.
-      await connect(PLAYBACK_SCOPES);
-    } catch (error) {
-      errorMessage = error.message;
-    }
-  }
-
-  // Disconnect clears app-held tokens AND the player state (RF-14, spec step 4).
-  function handleDisconnect() {
-    disconnect();
-    connected = false;
-    trackMetadata = null;
-    errorMessage = '';
-    canReconnect = false;
+  // The player's internal prev/next re-selects a track with no new context;
+  // keep the existing one. A row click goes through this with the collection.
+  function selectFromList(song) {
+    selectSong(song, collectionSongs);
   }
 </script>
 
@@ -139,25 +78,11 @@
     collections={COLLECTIONS}
     activeId={view}
     {navOpen}
-    {connected}
-    {configured}
     onselect={openCollection}
     onhome={goHome}
-    onconnect={handleConnect}
-    ondisconnect={handleDisconnect}
   />
 
   <main class="main-view" id="main-view">
-    {#if errorMessage}
-      <!-- Accessible status line with a recovery action (RF-14). -->
-      <div class="banner" role="alert">
-        <span>{errorMessage}</span>
-        {#if canReconnect}
-          <button class="banner-action" onclick={handleConnect}>Volver a conectar</button>
-        {/if}
-      </div>
-    {/if}
-
     {#if view === 'home'}
       <Home
         collections={COLLECTIONS}
@@ -171,17 +96,14 @@
         totalCount={collectionSongs.length}
         bind:searchQuery
         selectedKey={selectedSong?.key ?? null}
-        onselectsong={selectSong}
+        onselectsong={selectFromList}
       />
     {/if}
   </main>
 
   <MusicPlayer
     song={selectedSong}
-    metadata={trackMetadata}
-    loading={metadataLoading}
-    collectionSongs={collectionSongs}
-    {connected}
+    playContext={playContext}
     onselectsong={selectSong}
   />
 
@@ -191,44 +113,20 @@
   .layout {
     display: grid;
     grid-template-columns: var(--sidebar-width) 1fr;
-    grid-template-rows: 1fr auto;
+    /* The player is position:fixed (see MusicPlayer.svelte) so it no longer
+       occupies a grid row; the sidebar and main view fill the single row. */
+    grid-template-rows: 1fr;
     min-height: 100vh;
   }
 
   .main-view {
     grid-column: 2;
     grid-row: 1;
-    padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 2rem;
+    /* The bottom padding equals the fixed player's height so the visitor can
+       scroll the last song fully above the player, never hidden behind it.
+       A little extra keeps the last row clear of the player's top edge. */
+    padding: 1.5rem clamp(1rem, 4vw, 2.5rem) calc(var(--player-height) + 1rem);
     overflow-x: hidden;
-  }
-
-  .banner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--warn-text);
-    border-radius: 0.5rem;
-    background: rgba(255, 192, 98, 0.12);
-    color: var(--text);
-  }
-
-  .banner-action {
-    padding: 0.4rem 0.8rem;
-    border: 1px solid var(--accent);
-    border-radius: 0.5rem;
-    background: var(--accent);
-    color: #1a1200;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .banner-action:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
   }
 
   /* The menu button is for narrow screens only; hidden on desktop. */
@@ -239,6 +137,9 @@
   @media (max-width: 720px) {
     .layout {
       grid-template-columns: 1fr;
+      /* On mobile the player wraps (flex-wrap) and stacks its controls full
+         width, so it is taller; raise the reserved height to match. */
+      --player-height: 280px;
     }
 
     .main-view {

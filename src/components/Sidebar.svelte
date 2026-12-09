@@ -1,17 +1,14 @@
 <script>
   // Navigation sidebar. Lists the six collections as buttons; every collection
   // is reachable on any date (RF-03). On narrow screens it slides in when the
-  // labeled menu control is opened. It also holds the Spotify connect control.
+  // labeled menu control is opened. Playback is YouTube with no login, so the
+  // sidebar holds no account control.
   let {
     collections = [],
     activeId = 'home',
     navOpen = false,
-    connected = false,
-    configured = true,
     onselect,
-    onhome,
-    onconnect,
-    ondisconnect
+    onhome
   } = $props();
 </script>
 
@@ -39,24 +36,7 @@
     {/each}
   </ul>
 
-  <!-- Spotify session control. Connect starts the PKCE login; disconnect clears
-       the app-held tokens and player state (RF-05 auth, RF-14). -->
-  <div class="account">
-    {#if !configured}
-      <p class="account-hint">
-        Configura las variables de Spotify (ver README) para conectar.
-      </p>
-    {:else if connected}
-      <p class="account-status" aria-live="polite">Conectado con Spotify</p>
-      <button class="account-btn" onclick={() => ondisconnect?.()}>
-        Desconectar
-      </button>
-    {:else}
-      <button class="account-btn primary" onclick={() => onconnect?.()}>
-        Conectar con Spotify
-      </button>
-    {/if}
-  </div>
+  <!-- No account control: YouTube playback needs no login. -->
 </nav>
 
 <style>
@@ -116,49 +96,6 @@
 
   .collection:focus-visible,
   .brand:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-  }
-
-  .account {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
-    display: grid;
-    gap: 0.5rem;
-  }
-
-  .account-status {
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--ok-text);
-  }
-
-  .account-hint {
-    margin: 0;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-
-  .account-btn {
-    width: 100%;
-    padding: 0.55rem 0.75rem;
-    border: 1px solid var(--line);
-    border-radius: 0.5rem;
-    background: var(--surface);
-    color: var(--text);
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .account-btn.primary {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #1a1200;
-    font-weight: 700;
-  }
-
-  .account-btn:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }

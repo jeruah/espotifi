@@ -8,6 +8,11 @@
 
   /* Layout */
   --sidebar-width: 240px;
+  /* Height reserved for the fixed bottom player. Used BOTH to size the player
+     and to pad the content so the last song is never hidden behind it; keeping
+     one source of truth stops the two values from drifting apart. The mobile
+     media query raises it because the player wraps and grows there. */
+  --player-height: 170px;
 
   /* Night background and surfaces */
   --bg: #0d1026;

@@ -3,6 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Referrer-policy: hace que el navegador SÍ mande el origin como Referer a
+      YouTube (https). En dev servimos http://localhost:5173 y YouTube es https;
+      la política por defecto del navegador ("no-referrer-when-downgrade" o más
+      estricta) CORTA el Referer en el cruce http->https, y el embed devuelve
+      error 101/150/153 aunque la Data API diga que el video es embebible.
+      Elegimos "strict-origin-when-cross-origin": manda solo el origin (no la
+      ruta completa) a cross-origin, y lo manda incluso http->https. Es la
+      opción más permisiva que necesitamos sin degradar seguridad: en https no
+      revela la ruta y no filtra Referer a destinos menos seguros.
+    -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Diciembre colombiano</title>
   </head>
   <body>

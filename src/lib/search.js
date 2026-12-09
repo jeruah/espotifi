@@ -1,5 +1,5 @@
-// Local catalog filtering by title or artist (RF-04). No Spotify search here;
-// this only filters the 200 curated entries already in memory.
+// Local catalog filtering by title or artist (RF-04). This only filters the
+// 200 curated entries already in memory; it makes no network search.
 
 // Lower-case and strip accents so "cancion" matches "Canción" and "ano"
 // matches "Año". Unicode NFD splits a letter from its accent mark; the regex

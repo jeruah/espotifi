@@ -2,16 +2,16 @@
 
 ## Project brief and decision status
 
-Build a noncommercial academic web app for exploring Colombian December music through the celebrations where people hear it. A listener in Medellín should be able to open **Velitas**, recognize the occasion, find a recording by title or artist, and understand where it will play. Spotify and Apple Music provide familiar interaction patterns. The app has its own Colombian visual identity.
+Build a noncommercial academic web app for exploring Colombian December music through the celebrations where people hear it. A listener in Medellín should be able to open **Velitas**, recognize the occasion, find a recording by title or artist, and play it. The app plays recordings with the YouTube IFrame Player, so a visitor needs no account. The app has its own Colombian visual identity.
 
 | Status | Decisions |
 | --- | --- |
-| Approved project direction | Academic purpose, Svelte, Vite, JavaScript and standard CSS, real Spotify Web API integration, a separately supplied catalog of 200 curated songs, strong representation of música parrandera antioqueña, the six collections below, and human supervision of incremental AI implementation. |
-| Mandatory constraints | Keep code explainable to a student, use simple API calls and DOM management, protect credentials, and demonstrate live integration. Mock Spotify responses and optimizations that obscure behavior are excluded. |
-| Proposed for human approval | The RF interactions, detailed UI, calendar windows, component layout, playback mechanism, implementation sequence and acceptance checks below. The RD list translates the academic constraints into coding conventions for review. |
-| Pending verification | Exact recording matches, account and app access, available playback controls on the intended devices, and the final visual treatment. A working metadata request alone does not validate playback. |
+| Approved project direction | Academic purpose, Svelte, Vite, JavaScript and standard CSS, YouTube playback (Data API v3 for metadata + IFrame Player for playback, no viewer login), a separately supplied catalog of 200 curated songs, strong representation of música parrandera antioqueña, the six collections below, and human supervision of incremental AI implementation. |
+| Mandatory constraints | Keep code explainable to a student, use simple API calls and DOM management, keep the API key restricted, and demonstrate live integration. Faked playback, extracted audio and optimizations that obscure behavior are excluded. |
+| Approved | The RF interactions, detailed UI, calendar windows, component layout, the YouTube playback mechanism, implementation sequence and acceptance checks below. The RD list translates the academic constraints into coding conventions for review. |
+| Pending verification | The final visual treatment and spot-checks that individual videos stay embeddable and region-available in Colombia. The catalog already stores a resolved `videoId` and `embeddable: true` for all 200 entries. |
 
-**Academic objectives.** The student should be able to trace a click from a Svelte component through an authenticated request to a visible result, explain how curated cultural labels differ from Spotify metadata, and demonstrate how the interface responds when Spotify denies an operation. The supervisor should be able to review each change against a named requirement.
+**Academic objectives.** The student should be able to trace a click from a Svelte component through a YouTube metadata request and the IFrame Player to a visible, playing video, explain how curated cultural labels differ from YouTube metadata, and demonstrate how the interface responds when a video cannot be embedded. The supervisor should be able to review each change against a named requirement.
 
 ## Cultural scope and catalog
 
@@ -28,53 +28,86 @@ The owner supplies [catalogo_decembrino.md](catalogo_decembrino.md) separately. 
 
 All six collections remain reachable on any date. The calendar only changes the home highlight. Use `America/Bogota` for that decision so a listener abroad sees the Colombian celebration.
 
-**Recording verification.** The handoff reported one located Spotify track ID and 199 entries awaiting ID verification. Recheck the located ID too. During implementation, derive a small runtime JSON file from the supplied catalog. Keep an editorial key, title, artist, occasion, cross-collection tags, nullable Spotify track ID and verification status. An API search URL is a lookup aid. For each candidate, compare the title, credited artist and recording version, confirm the ID with a live track lookup, and refer ambiguous matches to the curator. Keep unresolved rows browsable with playback disabled. Record availability separately because a correctly matched recording can be unavailable in a listener’s market.
+**Recording resolution.** The runtime catalog is `src/data/youtube-catalog.json`, derived from the supplied editorial file. Each of the 200 rows keeps an editorial key, title, artist, occasion, characterization, a resolved YouTube `videoId` and an `embeddable` flag. Resolving a title + artist to a `videoId` with `search.list` happens once during catalog preparation, never per visit (quota, see below). A video can still become private, be removed, or be blocked in a listener's region after resolution, so the player reports and skips any video YouTube refuses to embed. The original Spotify `catalog.json` is kept untouched as a historical reference.
 
 ## Functional requirements for approval
 
 | ID | Listener behavior | Acceptance check |
 | --- | --- | --- |
 | RF-01 | Browse thematic collections and featured recordings on the home screen. | Open a collection and a featured entry from home. Each leads to its advertised content. |
-| RF-02 | Browse the 200-song predefined catalog. | Todo Diciembre contains 200 distinct editorial entries, including clearly labeled unresolved recordings. |
+| RF-02 | Browse the 200-song predefined catalog. | Todo Diciembre contains 200 distinct editorial entries, each with a resolved YouTube `videoId`. |
 | RF-03 | Browse by celebration or musical tradition. | Each collection opens and its membership agrees with curator assignments. Parranda Paisa can overlap the date-based lists. |
 | RF-04 | Search the curated catalog by song or artist. | Try a title, an artist, an unmatched query and clearing the field. The last action restores the list. |
-| RF-05 | Retrieve recording metadata from Spotify. | Select a verified entry and compare its displayed title, artist, album, artwork when available, and duration against the live response. |
-| RF-06 | Select and play a verified recording using the approved Spotify mechanism. | Start a recording on an eligible setup and confirm the expected track and output device. |
+| RF-05 | Carry recording metadata: title and artist from the editorial catalog, and a resolved YouTube `videoId`. Optionally refresh duration/channel with `videos.list`. | The catalog row for a selected entry shows its title, artist and `videoId`; a `videos.list` read (1 quota unit) can confirm duration and channel. No Spotify `/v1/tracks` call exists. |
+| RF-06 | Select and play a recording with the YouTube IFrame Player. | Start a recording and confirm the expected video plays in the visible player. Autoplay is subject to a user gesture and a possible pre-roll ad, both controlled by YouTube. |
 | RF-07 | Pause and resume. | Pause, confirm that progress stops, then resume the same recording from its reported position. |
-| RF-08 | Move to the previous or next recording. | With shuffle off, step through the active collection in order. Agree first/last-track behavior with the supervisor. |
+| RF-08 | Move to the previous or next recording; shuffle order. | With shuffle off, step through the active collection in order (stop at the first/last track). Shuffle is implemented in the app (the IFrame API does not expose it): the app keeps its own random order that visits each track once per cycle. |
 | RF-09 | Show elapsed time and track duration. | Compare the display with actual player state during playback, pause and a track change. |
-| RF-10 | Adjust volume where the device permits it. | Verify a volume change on a supported device. Explain the device limitation when unavailable. |
-| RF-11 | Toggle shuffle and repeat. | Show the actual mode, confirm the approved repeat behavior, and explain unavailable modes. |
-| RF-12 | Keep the player present while navigating. | Move between home, a collection and search during playback. The same track continues and the controls retain their state. |
+| RF-10 | Adjust volume where the device permits it. | Verify a volume change with `setVolume`. KNOWN LIMITATION: `setVolume` has no effect on iOS Safari (the device controls volume there); the app does not fake it and says so. |
+| RF-11 | Toggle shuffle and repeat. | Both are implemented in the app (the IFrame API exposes neither). Repeat replays the current track when it ends; shuffle picks the next track from the app's own random order. The buttons show the actual mode. |
+| RF-12 | Keep the player present while navigating. | Move between home, a collection and search during playback. The same video continues and the controls retain their state. |
 | RF-13 | Highlight the celebration for the current date. | Check both sides of each approved time boundary and an ordinary date using Colombia time. |
-| RF-14 | Communicate loading, empty results and Spotify errors. | Exercise a denied login, unavailable recording and interrupted connection. The listener can recover or continue browsing. |
+| RF-14 | Communicate playback errors and empty results. | Exercise a non-embeddable / removed / region-blocked video and an unmatched search. The listener sees a readable message and can continue browsing; a bad video is skipped. |
 
-## Spotify integration and playback decision
+## Architecture: YouTube playback (final)
 
-**Authorization.** Use OAuth 2.0 Authorization Code with PKCE for the browser implementation. Register the exact redirect URI with Spotify. Use HTTPS in deployment and an allowed explicit loopback address for local development. The client ID is public configuration. Every Vite variable exposed to the browser is public. A client secret has no place in this flow. [Spotify PKCE guide](https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow) · [Redirect URI rules](https://developer.spotify.com/documentation/web-api/concepts/redirect_uri)
+**Why YouTube.** YouTube plays the full recording inside the page for a visitor
+with **no account**. There is no login, no Premium requirement and no eligible
+device to arrange. This is the adopted playback mechanism; the earlier Spotify
+PKCE / Web Playback SDK path has been removed. The `#youtube` route keeps a
+small eight-check diagnostics PoC for reference ([YOUTUBE_POC.md](YOUTUBE_POC.md)).
 
-1. On **Conectar con Spotify**, generate a random verifier, its S256 challenge and a random state value. Keep the verifier and state for this login attempt across the redirect. Request only scopes needed by the approved playback route.
-2. At callback, handle denial, validate state, then exchange the code and verifier at Spotify’s token endpoint. Clear temporary authorization values and remove the callback parameters from the address bar.
-3. Send the access token as a Bearer header. Prefer in-memory session tokens. Handle expiry with refresh when available or offer reconnection. Disconnect clears app-held tokens and player state. Keep tokens, authorization codes and verifiers out of logs, screenshots and source control.
-4. Use native `fetch()` against `https://api.spotify.com/v1/tracks/{id}` for live track details. Use `GET /v1/search` during catalog verification. Listener search filters the curated collection locally. Show a pending or unavailable state when a request fails. [Track reference](https://developer.spotify.com/documentation/web-api/reference/get-track) · [Search reference](https://developer.spotify.com/documentation/web-api/reference/search)
+**Two independent pieces.**
 
-**Playback feasibility.** Track metadata provides no full-track audio file. Before building controls, test the intended app registration and reviewer account with a real recording. Check Spotify access tier, user eligibility, scopes, market availability, device restrictions and browser support. Record the chosen route and demonstrated controls.
-
-| Proposed route | What the listener experiences | Approval implication |
+| Piece | Purpose | Auth |
 | --- | --- | --- |
-| Spotify Connect via Web API player endpoints | Audio comes from an eligible active Spotify device. The app can send supported commands and read state. Starting playback requires Premium. | Simple first trial when the reviewer has a device. Verify read/modify playback scopes and identify the output device in the UI. [Start or resume playback](https://developer.spotify.com/documentation/web-api/reference/start-a-users-playback) |
-| Web Playback SDK | The browser becomes a Spotify Connect device. Full playback requires Premium, appropriate scopes and a supported browser. | Approve the extra SDK only if in-browser audio is needed. Test user-initiated playback on desktop and mobile. [Web Playback SDK](https://developer.spotify.com/documentation/web-playback-sdk) |
-| Spotify Embed or verified Spotify link | Spotify supplies its own player or opens the recording externally. Available controls differ from custom playback. | Accept only as an explicitly approved reduced experience. Keep RF-05 live and record any unmet RF-06–12 checks. [Spotify Embeds](https://developer.spotify.com/documentation/embeds) |
+| YouTube Data API v3 | Metadata only: `search.list` resolves a title + artist to a `videoId` (catalog preparation); `videos.list` reads title, channel, thumbnail, duration, `embeddable` and region restriction (optional runtime refresh). | A public **API key** read from `VITE_YOUTUBE_API_KEY`. **No OAuth, no PKCE, no client secret.** |
+| YouTube IFrame Player API | Plays the full video in an `<iframe>` with no viewer login. The app's own controls (play/pause, prev/next, seek, volume, shuffle, repeat, auto-advance) call its methods and read its state. | None. |
 
-A successful command can have an empty response body. Read player state before presenting a track as playing. For expired authorization, reconnect or refresh once. For denied access, display the relevant permission or eligibility issue. For a missing device, invite the listener to open Spotify on the intended device. For rate limits, honor `Retry-After` and keep browsing available. [Spotify quotas and rate limits](https://developer.spotify.com/documentation/web-api/concepts/quota-modes)
+**The API key is public and must be restricted.** A `VITE_` variable ships to
+the browser, so the key is visible. It must be restricted in the Google Cloud
+console (HTTP referrer + limited to the YouTube Data API v3) and must never be
+an unrestricted key. It is configuration, not a secret; no client secret exists
+in this flow. NOTE: Google rejects the referrer `127.0.0.1`; use `localhost`.
+The dev server runs on `http://localhost:5173`.
+
+**Resolve ids in preparation, not per visit.** `search.list` costs 100 quota
+units; the default budget is 10,000 units/day. Resolving 200 songs with search
+would exceed a single day's budget, so the `videoId` for each song is resolved
+**once** during catalog preparation and stored in `youtube-catalog.json`. At
+runtime the app uses the stored id and, at most, `videos.list` (1 unit). The
+visitor-facing search filters the catalog locally and spends no quota.
+
+**App-owned shuffle and repeat.** The IFrame API exposes neither shuffle nor
+repeat, so the app keeps its own play order and repeat flag (RF-08/RF-11). Next
+and previous step the collection in order (stop at the ends) or, with shuffle
+on, pick from a random order that visits each track once per cycle. Repeat
+replays the current track when it ends. When a track ends with neither mode on,
+the app auto-advances to the next track.
+
+**`catalogo_decembrino.md` is kept.** The editorial catalog, the six
+collections, the occasion assignments and the Colombian visual identity are
+unchanged. The runtime catalog is `youtube-catalog.json`, each row carrying a
+resolved `videoId` and an `embeddable` flag.
+
+**YouTube policy.** The player stays visible and unobstructed, YouTube branding
+and ads are kept, and the app does not extract audio, block ads, or bypass
+embedding/region restrictions. A non-embeddable or region-blocked video is
+reported and skipped.
+
+**Error handling.** The IFrame Player reports a numeric error code: 2 invalid
+id, 5 HTML5 error, 100 removed/private, 101 & 150 embedding disallowed (region
+blocks surface here too), 153 page not identified. Each maps to one readable
+Spanish line (RF-14). A per-track error skips forward once; a page-identity
+error (153) stops without skipping.
 
 ## UI and UX proposal
 
 Use a desktop navigation sidebar, a main view for home or collection content, and a persistent player. On narrow screens, collapse navigation behind a labeled control and reserve space below the track list for the compact player. Keep the current collection, selected track and actual playing track distinguishable.
 
-Use Spanish cultural labels with their accents. Feature Parranda Paisa alongside the celebrations on home. For a first visual review, try the warm light of a farol against a deep evening background for Velitas, and the first light over Medellín for Alborada. Give each collection a readable name and a distinct illustration or motif. Keep decoration away from track text and controls. Preserve Spotify album art and provide attribution and links according to its [design guidelines](https://developer.spotify.com/documentation/design).
+Use Spanish cultural labels with their accents. Feature Parranda Paisa alongside the celebrations on home. For a first visual review, try the warm light of a farol against a deep evening background for Velitas, and the first light over Medellín for Alborada. Give each collection a readable name and a distinct illustration or motif. Keep decoration away from track text and controls. The YouTube player is visible in the player bar and keeps YouTube's own branding and ads.
 
-The player should show title, artist and output destination together. Give icon buttons accessible names such as **Pausar** and **Siguiente**. Use visible keyboard focus, text or shape as well as color for state, and an accessible status message for errors. A pending ID reads **Pendiente de verificación**. A failed connection can offer **Volver a conectar**. Reserve artwork space when a cover is missing so the selected row stays in place.
+The player should show the YouTube video, the title and the artist together. Give icon buttons accessible names such as **Pausar** and **Siguiente**. Use visible keyboard focus, text or shape as well as color for state, and an accessible status message for errors. A video that cannot be embedded reads as **no disponible** and is skipped. Keep the player bar in place while the main view changes.
 
 ## Development requirements
 
@@ -82,7 +115,7 @@ The player should show title, artist and output destination together. Give icon 
 | --- | --- |
 | RD-01 | Use Svelte for components, Vite for local development and builds, and plain JavaScript. Exclude TypeScript and additional application frameworks. |
 | RD-02 | Favor explicit, readable steps. A student should be able to explain each state change. |
-| RD-03 | Use native fetch for Spotify HTTP requests. Keep the endpoint, authorization and response handling easy to find. |
+| RD-03 | Use native fetch for YouTube Data API requests. Keep the endpoint, the API key and response handling easy to find. |
 | RD-04 | Use async/await for asynchronous operations. |
 | RD-05 | Manage the DOM with Svelte reactivity, events and templates. |
 | RD-06 | Use standard CSS for layout, typography and responsive states. Styling frameworks are outside scope. |
@@ -92,8 +125,8 @@ The player should show title, artist and output destination together. Give icon 
 | RD-10 | Derive the predefined runtime catalog as simple JSON from the separately supplied editorial file. |
 | RD-11 | Use built-in capabilities first. Justify new dependencies, abstractions or optimizations and obtain human approval for increased complexity. |
 | RD-12 | Handle errors with short, readable branches and a recovery action where possible. |
-| RD-13 | Use the real Spotify Web API. Simulated responses, fabricated IDs and fake playback are excluded. |
-| RD-14 | Protect credentials using the browser-safe authorization flow and minimal permissions. Add infrastructure only for an approved need. |
+| RD-13 | Use the real YouTube Data API and IFrame Player. Simulated responses, fabricated videoIds and fake playback are excluded. |
+| RD-14 | Keep the YouTube API key restricted to its referrers and to the YouTube Data API v3. Add infrastructure only for an approved need. |
 | RD-15 | Deliver small, independently reviewable changes. Explain what changed, why and how the reviewer can test it. |
 
 ### Proposed component and folder structure
@@ -111,8 +144,14 @@ diciembre-colombiano/
 │   │   ├── SongList.svelte
 │   │   ├── SearchBar.svelte
 │   │   └── MusicPlayer.svelte
-│   ├── data/catalog.json
-│   ├── services/spotify.js
+│   ├── components/YouTubePoC.svelte   # #youtube diagnostics route (reference)
+│   ├── data/youtube-catalog.json      # Runtime catalog (videoId + embeddable)
+│   ├── data/catalog.json              # Historical Spotify catalog (unused)
+│   ├── lib/youtube.js                 # Data API v3 helpers (metadata)
+│   ├── lib/iframePlayer.js            # IFrame Player API loader (playback)
+│   ├── lib/search.js
+│   ├── lib/dateHighlight.js
+│   ├── data/collections.js
 │   ├── App.svelte
 │   ├── main.js
 │   └── app.css
@@ -122,7 +161,7 @@ diciembre-colombiano/
 └── README.md
 ```
 
-App owns navigation, selection and the player session. Keep MusicPlayer mounted when the main view changes. Playlist supplies the selected collection to SongList. SearchBar supplies the query. The Spotify service handles authorization, track lookups and approved player calls. Start with ordinary component state and explicit callbacks. Introduce a shared store only if a concrete, reviewed need emerges.
+App owns navigation, selection and the player. Keep MusicPlayer mounted when the main view changes. Playlist supplies the selected collection to SongList. SearchBar supplies the query. MusicPlayer drives the YouTube IFrame Player and keeps the app-owned play order, shuffle and repeat. Start with ordinary component state and explicit callbacks. Introduce a shared store only if a concrete, reviewed need emerges.
 
 ## Nonfunctional requirements and exclusions
 
@@ -132,10 +171,10 @@ App owns navigation, selection and the player session. Keep MusicPlayer mounted 
 | Accessibility | Complete that path with the keyboard. Check focus visibility, readable contrast, labeled controls and error announcements. |
 | Maintainability and auditability | A student can trace RF-05 from selection to rendered metadata and identify the change that implemented it. |
 | Performance | Browsing and local filtering of 200 entries remain responsive. Selecting one track does not trigger 200 API requests. |
-| Security and resilience | Inspect the browser build and review evidence for exposed credentials. Test expired authorization and loss of connectivity. |
+| Security and resilience | Inspect the browser build: only the restricted YouTube API key appears, no client secret. Confirm the key is restricted by referrer and API. Test a non-embeddable video and loss of connectivity. |
 | Cultural consistency | The curator reviews occasion names, imagery and assignments and can find Antioquian parranda directly from home. |
 
-**Proposed exclusions.** Proprietary accounts, custom databases, audio hosting or uploads, offline downloads, algorithmic recommendations, user-created or collaborative playlists, social features, administrative panels, commercial features and listener searches across all of Spotify. Catalog verification may use Spotify search to identify the supplied recordings.
+**Exclusions.** Proprietary accounts, custom databases, audio hosting or uploads, offline downloads, algorithmic recommendations, user-created or collaborative playlists, social features, administrative panels, commercial features, extracting audio from YouTube, and visitor-facing searches across all of YouTube. Catalog preparation may use `search.list` to resolve the supplied recordings to videoIds.
 
 ## Human approval and incremental roadmap
 
@@ -143,18 +182,18 @@ The student or project owner acts as supervisor. Before each increment, the agen
 
 | Increment | Demonstrable result | Human decision |
 | --- | --- | --- |
-| 1. Confirm scope and feasibility | Review RF/RD, obtain the separate catalog and use PKCE to retrieve one real track. Trial the preferred playback route on the demonstration account. | Choose playback location, supported controls and fallback. Record any environment blocker. |
-| 2. Establish the catalog | Import the 200 candidate entries, track verification status and review ambiguous versions. Compare occasion and parranda membership with the source. | Approve matches and remaining exceptions. |
+| 1. Confirm scope and feasibility | Review RF/RD and prove one real video plays in the IFrame Player with no viewer login. | Confirm YouTube as the playback mechanism and the supported controls. Record any environment blocker. |
+| 2. Establish the catalog | Resolve the 200 entries to videoIds once (preparation) and store `videoId` + `embeddable`. Compare occasion and parranda membership with the source. | Approve the resolved catalog and remaining exceptions. |
 | 3. Build browsing | Deliver home, six collections, curated search and date highlighting on desktop and mobile. | Approve navigation, labels, visual identity and calendar boundaries. |
-| 4. Integrate metadata and playback | Show live metadata on selection. Add only the agreed controls and keep the player mounted during navigation. | Demonstrate each applicable RF-05–12 check on the target account and device. |
-| 5. Audit and hand off | Exercise unavailable states, keyboard and mobile paths, and the production build. Document setup, OAuth configuration and demo steps in the README. | Sign off against the checklist below with any approved scope changes attached. |
+| 4. Integrate the player | Make the YouTube IFrame Player the main player: own controls, app-owned shuffle/repeat, auto-advance, kept mounted during navigation. | Demonstrate each applicable RF-05–12 check. |
+| 5. Audit and hand off | Exercise non-embeddable states, keyboard and mobile paths, and the production build. Document the YouTube API key setup and demo steps in the README. | Sign off against the checklist below with any approved scope changes attached. |
 
 ## Final acceptance criteria
 
-- [ ] The supervisor has recorded decisions for proposed interactions, playback route, calendar boundaries and visual treatment.
-- [ ] Todo Diciembre contains 200 distinct curated entries. The four occasion views and Parranda Paisa agree with the supplied catalog. Every row has a verification status. The curator has reviewed disputed matches and any outstanding exceptions.
-- [ ] An authorized reviewer can select a verified entry and see metadata from a real Spotify request. The student can explain PKCE and demonstrate recovery from a denied or expired session without exposing tokens.
-- [ ] On an eligible setup, demonstrate every approved playback control, track identity, progress and persistence across navigation. Record device and account prerequisites. Blocked checks remain open unless the supervisor approves a scope change.
+- [ ] The supervisor has recorded decisions for interactions, the YouTube playback mechanism, calendar boundaries and visual treatment.
+- [ ] Todo Diciembre contains 200 distinct curated entries. The four occasion views and Parranda Paisa agree with the supplied catalog. Every row carries a resolved `videoId` and `embeddable`. The curator has reviewed any outstanding exceptions.
+- [ ] A reviewer can select an entry and play its YouTube video in the IFrame Player with no login. The student can explain why no OAuth is needed and why the API key is restricted, not secret.
+- [ ] Demonstrate every playback control (play/pause, prev/next, seek, volume, shuffle, repeat), track identity, progress and persistence across navigation. Note the iOS volume limitation. A non-embeddable video is reported and skipped.
 - [ ] The reviewer runs the RF acceptance checks, including an ordinary date and special-date boundaries, and records pass, fail or approved deferral for each ID.
 - [ ] The app passes the desktop, mobile, keyboard and failure-state checks above. A clean setup following the README produces a working Vite production build.
-- [ ] The student and supervisor review RD-01–15, including the absence of secrets and mock API paths, and can explain the implementation in an academic demonstration.
+- [ ] The student and supervisor review RD-01–15, including the absence of secrets and faked playback, and can explain the implementation in an academic demonstration.

@@ -1,7 +1,12 @@
 // Collection definitions and membership rules, derived from the runtime catalog.
 // Keeping this out of the components lets a student read the browsing rules in
 // one place (RD-02, RD-07).
-import catalog from './catalog.json';
+//
+// The app now plays from the YouTube catalog: every row carries a `videoId`
+// and `embeddable: true`, which the IFrame Player plays directly (RF-05/06).
+// The original `catalog.json` is kept untouched as a historical reference and
+// is no longer imported here.
+import catalog from './youtube-catalog.json';
 
 // The six browsable collections. `id` is stable for navigation and date logic;
 // `label` is the Spanish cultural name shown in the UI (accents kept).

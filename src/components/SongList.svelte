@@ -1,12 +1,7 @@
 <script>
-  // Track list. One row per curated entry. Unresolved recordings are clearly
-  // labeled "Pendiente de verificación" and cannot be selected for playback,
-  // since real playback needs a verified Spotify track id (RF-02).
+  // Track list. One row per curated entry. Every row in the YouTube catalog is
+  // embeddable, so each is playable; clicking a row selects it for the player.
   let { songs = [], selectedKey = null, onselectsong } = $props();
-
-  function isPending(song) {
-    return song.verificationStatus !== 'verified';
-  }
 </script>
 
 <ul class="song-list" aria-label="Grabaciones">
@@ -18,17 +13,22 @@
         aria-current={song.key === selectedKey}
         onclick={() => onselectsong?.(song)}
       >
-        <span class="art" aria-hidden="true"></span>
+        <!-- Thumbnail derived from the videoId, no API call and no quota.
+             mqdefault is YouTube's light public still. alt="" (decorative;
+             title and artist are right beside it). On a load error we hide the
+             <img> so the --art-reserve background shows instead of a broken
+             icon; the 48x48 box is reserved either way so rows never shift. -->
+        <img
+          class="art"
+          src={`https://i.ytimg.com/vi/${song.videoId}/mqdefault.jpg`}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          onerror={(event) => (event.currentTarget.style.display = 'none')}
+        />
         <span class="meta">
           <span class="title">{song.title}</span>
           <span class="artist">{song.artist}</span>
-        </span>
-        <span class="status">
-          {#if isPending(song)}
-            <span class="pending">Pendiente de verificación</span>
-          {:else}
-            <span class="verified">Verificado</span>
-          {/if}
         </span>
       </button>
     </li>
@@ -47,7 +47,7 @@
   .row {
     width: 100%;
     display: grid;
-    grid-template-columns: 48px 1fr auto;
+    grid-template-columns: 48px 1fr;
     align-items: center;
     gap: 0.75rem;
     padding: 0.5rem 0.75rem;
@@ -64,12 +64,16 @@
     background: var(--surface);
   }
 
-  /* Reserve artwork space so rows do not shift when a cover is missing. */
+  /* Reserve artwork space so rows do not shift when a cover is missing.
+     --art-reserve shows while the image loads and remains as the fallback if
+     onerror hides the <img>. object-fit: cover fills the 48x48 box without
+     distorting the 320x180 mqdefault still. */
   .art {
     width: 48px;
     height: 48px;
     border-radius: 0.35rem;
     background: var(--art-reserve);
+    object-fit: cover;
     flex: none;
   }
 
@@ -91,19 +95,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-
-  .status {
-    font-size: 0.75rem;
-    white-space: nowrap;
-  }
-
-  .pending {
-    color: var(--warn-text);
-  }
-
-  .verified {
-    color: var(--ok-text);
   }
 
   /* Selected row marked by a left bar and weight as well as background. */
