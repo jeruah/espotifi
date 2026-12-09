@@ -92,6 +92,36 @@ errors); the `dist/` secret audit passed (no real key). Everything marked
 "Manual" or "Pending" could not run without a key and a human watching real
 video, exactly as the Spotify PoC's audio step could not run without Premium.
 
+### The "101 / 150" message is correct error handling, not a bug
+
+When the IFrame Player shows **"El propietario no permite incrustar este video
+(error 101/150)"**, the PoC is working as designed. YouTube returns error codes
+`101` and `150` when a video's owner has disabled embedding (or it is blocked in
+the viewer's region). Per YouTube's Terms of Service we must **not** bypass that
+restriction. So the PoC detects the non-embeddable video, shows the Spanish
+message, and **advances to the next song** — that is exactly the required
+behaviour, not a failure.
+
+Two consequences:
+
+- **No-key demo must use embeddable example ids.** The no-key path in
+  `src/data/youtube-poc-songs.js` (`EXAMPLE_IFRAME_VIDEO_IDS`) exists only to
+  let the owner *see* real playback without a Data API key. If an example id is
+  not embeddable, the demo just shows the 101/150 message and the owner sees
+  nothing play — which is why the examples are now four official Blender open
+  movies (Big Buck Bunny, Sintel, Elephants Dream, Tears of Steel). They are
+  Creative Commons uploads on the verified Blender channel, published to be
+  shared and embedded, so their owners allow embedding. The earlier id
+  `jNQXAC9IVRw` ("Me at the zoo") blocks embedding and is exactly the case that
+  produced the owner's 101/150 error.
+- **With the real API key this case is filtered out at the catalog, not hit at
+  playback.** Catalog preparation resolves each song with `search.list` using
+  `videoEmbeddable='true'`, and `videos.list` returns `status.embeddable`. Songs
+  that cannot be embedded are marked "no disponible" (with a YouTube link)
+  during preparation, so visitors never reach the 101/150 path for catalog
+  songs. The error handler stays as a safety net for videos that stop being
+  embeddable after they were resolved.
+
 ## Quota cost (validation 7)
 
 The Data API has a **default daily budget of 10,000 units**. Costs:
