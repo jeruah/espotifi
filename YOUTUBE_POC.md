@@ -122,6 +122,31 @@ Two consequences:
   songs. The error handler stays as a safety net for videos that stop being
   embeddable after they were resolved.
 
+### Referer en dev http → error 153/101 (y cómo se resuelve)
+
+En desarrollo servimos la app en `http://127.0.0.1:5173` (http), pero YouTube
+es `https://`. En el cruce **http → https** el navegador, con su política de
+referrer por defecto ("no-referrer-when-downgrade" o más estricta), **no manda
+el Referer** a YouTube. Sin ese Referer, la página de embed responde
+`playableInEmbed: false` y el IFrame Player lanza **error 153/101**, aunque la
+Data API diga que el video sí es embebible. Verificado con `curl`: con header
+`Referer: http://127.0.0.1:5173/` el embed devuelve `playableInEmbed: true`; sin
+Referer devuelve el error de configuración.
+
+Solución (dos piezas):
+
+- **Meta referrer-policy en `index.html`:** `<meta name="referrer"
+  content="strict-origin-when-cross-origin">`. Hace que el navegador mande el
+  *origin* (`http://127.0.0.1:5173`) como Referer a cross-origin, incluso
+  http → https, sin revelar la ruta completa ni degradar seguridad en https.
+- **`host: 'https://www.youtube.com'` en `new YT.Player(...)`:** fuerza el
+  dominio de embed con cookies/estado correctos, junto al `origin` que ya se
+  pasaba.
+
+En **producción sobre https** este problema no ocurre: https → https no es un
+downgrade, así que el navegador manda el Referer con la política por defecto. La
+meta y el `host` son inofensivos ahí y se quedan como refuerzo.
+
 ## Quota cost (validation 7)
 
 The Data API has a **default daily budget of 10,000 units**. Costs:

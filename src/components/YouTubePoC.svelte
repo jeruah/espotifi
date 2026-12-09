@@ -157,6 +157,11 @@
     const first = playlist[currentIndex];
     player = new YT.Player('youtube-poc-player', {
       videoId: first.videoId ?? undefined,
+      // host: fuerza el dominio de embed con cookies/estado correctos y, junto
+      // con la meta referrer-policy del <head>, evita el error 153/101 cuando
+      // dev corre en http y YouTube es https (el navegador puede cortar el
+      // Referer en el cruce http->https).
+      host: 'https://www.youtube.com',
       // Validation 8: let YouTube control its own branding/ads/related. We do
       // NOT pass controls:0 to hide the player chrome; our buttons ADD to it,
       // they do not obstruct or replace YouTube's player.
@@ -175,6 +180,12 @@
 
   function onPlayerReady() {
     playerReady = true;
+    // La IFrame API crea el <iframe> sola; la meta referrer-policy del <head>
+    // es el control principal. Por si el navegador mira el atributo del iframe,
+    // lo reforzamos aquí con la misma política (manda el origin cross-origin
+    // sin degradar seguridad en https).
+    const iframe = player && typeof player.getIframe === 'function' ? player.getIframe() : null;
+    if (iframe) iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     player.setVolume(volumePercent);
     setStep('noauth', 'ok', 'Reproductor listo sin cuenta Google/YouTube (IFrame API).');
     setStep('policies', 'ok', 'Player de YouTube visible, con branding y anuncios; sin extraer audio ni bloquear anuncios.');
