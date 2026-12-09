@@ -26,9 +26,10 @@ const SEARCH_ENDPOINT = 'https://api.spotify.com/v1/search';
 const PLAYER_ENDPOINT = 'https://api.spotify.com/v1/me/player';
 
 // --- Minimal scopes (RD-14) ---
-// RF-05 only reads public track metadata from GET /v1/tracks/{id}, which needs
-// a valid user token but no extra scope. The main app login therefore requests
-// no scopes: requesting unused permissions would widen consent for no benefit.
+// RF-05 alone (track metadata from GET /v1/tracks/{id}) needs a valid user
+// token but no extra scope. This empty default is kept for a metadata-only
+// login; the full app now logs in with PLAYBACK_SCOPES because the player
+// (RF-06..RF-12) is part of the main app and needs streaming + player control.
 const SCOPES = '';
 
 // Playback (RF-06..RF-12) scopes, requested ONLY by the Web Playback SDK PoC:
@@ -501,6 +502,53 @@ export async function seekTo(deviceId, positionMs) {
     position_ms: String(Math.max(0, Math.round(positionMs)))
   });
   await playerFetch(`${PLAYER_ENDPOINT}/seek?${params}`, { method: 'PUT' });
+}
+
+// ===========================================================================
+// Full player (RF-06..RF-12) commands added for the real MusicPlayer.
+//
+// These reuse the same playerFetch above (same Bearer header and RF-14 error
+// branches); they add NO new auth path. The SDK produces the audio and offers
+// togglePlay/setVolume directly on the Player instance; these Web API calls
+// cover resume-with-no-uris, shuffle and repeat, which the SDK does not expose
+// as its own methods. A successful command returns an empty 204 body, so the
+// player reads state back from the SDK before claiming a track is playing.
+// ===========================================================================
+
+// RF-07 resume is handled by the SDK's own player.togglePlay() in the player
+// component (lower latency, no device id needed), so no Web API resume call is
+// added here. startPlayback already covers RF-06 start.
+
+/**
+ * RF-11 — shuffle on/off. The full player keeps shuffle OFF for ordered
+ * stepping (RF-08), but exposes the toggle so the UI shows the ACTUAL mode.
+ * PUT /v1/me/player/shuffle?state=true|false
+ */
+export async function setShuffle(deviceId, on) {
+  const params = new URLSearchParams({ device_id: deviceId, state: on ? 'true' : 'false' });
+  await playerFetch(`${PLAYER_ENDPOINT}/shuffle?${params}`, { method: 'PUT' });
+}
+
+/**
+ * RF-11 — repeat mode. Spotify accepts 'off' | 'track' | 'context'. The player
+ * cycles off -> context -> track and shows the real mode read back from state.
+ * PUT /v1/me/player/repeat?state=...
+ */
+export async function setRepeat(deviceId, mode) {
+  const params = new URLSearchParams({ device_id: deviceId, state: mode });
+  await playerFetch(`${PLAYER_ENDPOINT}/repeat?${params}`, { method: 'PUT' });
+}
+
+/**
+ * RF-10 — volume as a percent 0..100. The SDK's own setVolume(0..1) is
+ * preferred for latency; this Web API form is a fallback when the SDK instance
+ * is not the one being controlled. Some devices reject volume (RF-10 explains).
+ * PUT /v1/me/player/volume?volume_percent=...
+ */
+export async function setVolumePercent(deviceId, percent) {
+  const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+  const params = new URLSearchParams({ device_id: deviceId, volume_percent: String(clamped) });
+  await playerFetch(`${PLAYER_ENDPOINT}/volume?${params}`, { method: 'PUT' });
 }
 
 /**
