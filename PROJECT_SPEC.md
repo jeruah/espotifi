@@ -49,6 +49,58 @@ All six collections remain reachable on any date. The calendar only changes the 
 | RF-13 | Highlight the celebration for the current date. | Check both sides of each approved time boundary and an ordinary date using Colombia time. |
 | RF-14 | Communicate loading, empty results and Spotify errors. | Exercise a denied login, unavailable recording and interrupted connection. The listener can recover or continue browsing. |
 
+## Proposed architecture: migrate playback to YouTube — pending approval of the PoC
+
+> **Status: Proposed — pending approval of the YouTube PoC.** The owner approved
+> exploring a move from Spotify to YouTube for playback. This section describes
+> the proposed architecture and is backed by a working proof of concept
+> ([YOUTUBE_POC.md](YOUTUBE_POC.md), route `#youtube`, five songs). Nothing below
+> is adopted yet: the existing Spotify integration (next section) stays in place
+> and is presented as **what would be replaced after approval**. The full
+> catalog is **not** migrated and the Spotify code is **not** removed in this
+> step.
+
+**Why YouTube.** YouTube can play the full recording inside the page for a
+visitor with **no account**, which Spotify cannot do without a Premium login and
+an eligible device. That removes the main feasibility blocker recorded against
+RF-06..RF-12.
+
+**Two independent pieces.**
+
+| Piece | Purpose | Auth |
+| --- | --- | --- |
+| YouTube Data API v3 | Metadata only: `search.list` resolves a title + artist to a `videoId`; `videos.list` reads title, channel, thumbnail, duration, `embeddable` and region restriction. | A public **API key** read from `VITE_YOUTUBE_API_KEY`. **No OAuth, no PKCE, no client secret.** |
+| YouTube IFrame Player API | Plays the full video in an `<iframe>` with no viewer login. The app's own controls (play/pause, prev/next, seek, volume, shuffle, repeat, auto-advance) call its methods and read its state. | None. |
+
+**End of Spotify OAuth/PKCE.** Under this proposal the browser OAuth 2.0
+Authorization Code + PKCE flow, the token exchange and refresh, and the Web
+Playback SDK are all **removed** after approval. Authentication for metadata
+becomes a single restricted API key.
+
+**The API key is public and must be restricted.** A `VITE_` variable ships to
+the browser, so the key is visible. It must be restricted in the Google Cloud
+console (HTTP referrer + limited to the YouTube Data API v3) and must never be
+an unrestricted key. It is configuration, not a secret; no client secret exists
+in this flow.
+
+**Resolve ids in preparation, not per visit.** `search.list` costs 100 quota
+units; the default budget is 10,000 units/day. Resolving 200 songs once already
+costs ~20,000 units, so the `videoId` for each song must be resolved **once**
+during catalog preparation and stored alongside the editorial entry. At runtime
+the app uses the stored id and at most `videos.list` (1 unit). Per-visit
+`search.list` would exhaust the quota immediately.
+
+**`catalogo_decembrino.md` is kept.** The editorial catalog, the six
+collections, the occasion assignments and the Colombian visual identity are
+unchanged. Only the playback/metadata provider changes; each entry would gain a
+stored `videoId` (and embeddability/region flags) in place of the Spotify track
+id.
+
+**YouTube policy.** The player stays visible and unobstructed, YouTube branding
+and ads are kept, and the app does not extract audio, block ads, or bypass
+embedding/region restrictions. A non-embeddable or region-blocked video is
+reported and skipped.
+
 ## Spotify integration and playback decision
 
 **Authorization.** Use OAuth 2.0 Authorization Code with PKCE for the browser implementation. Register the exact redirect URI with Spotify. Use HTTPS in deployment and an allowed explicit loopback address for local development. The client ID is public configuration. Every Vite variable exposed to the browser is public. A client secret has no place in this flow. [Spotify PKCE guide](https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow) · [Redirect URI rules](https://developer.spotify.com/documentation/web-api/concepts/redirect_uri)

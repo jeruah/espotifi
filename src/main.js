@@ -7,16 +7,29 @@
 import { mount } from 'svelte';
 import App from './App.svelte';
 import PlaybackPoC from './components/PlaybackPoC.svelte';
+import YouTubePoC from './components/YouTubePoC.svelte';
 import './app.css';
 
 const target = document.getElementById('app');
 
-// Route to the PoC when the hash asks for it, OR when a PoC login is returning
-// through /callback (the OAuth redirect drops the hash, so the PoC leaves a
-// one-shot flag in sessionStorage before redirecting). See PlaybackPoC.svelte.
+// Route selection:
+//   #poc       -> the Spotify playback PoC (existing).
+//   #youtube   -> the PROPOSED YouTube playback PoC (new, separate route).
+//   otherwise  -> the normal browsing App.
+// The YouTube PoC needs no OAuth redirect, so it has no return flag; the
+// Spotify PoC still reclaims control after /callback via its sessionStorage
+// flag (the OAuth redirect drops the hash). See PlaybackPoC.svelte.
 const POC_RETURN_FLAG = 'poc_oauth_return';
 const isPocReturn = sessionStorage.getItem(POC_RETURN_FLAG) !== null;
-const Root = window.location.hash === '#poc' || isPocReturn ? PlaybackPoC : App;
+
+let Root;
+if (window.location.hash === '#youtube') {
+  Root = YouTubePoC;
+} else if (window.location.hash === '#poc' || isPocReturn) {
+  Root = PlaybackPoC;
+} else {
+  Root = App;
+}
 
 const app = mount(Root, { target });
 
