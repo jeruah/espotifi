@@ -113,14 +113,19 @@
   .layout {
     display: grid;
     grid-template-columns: var(--sidebar-width) 1fr;
-    grid-template-rows: 1fr auto;
+    /* The player is position:fixed (see MusicPlayer.svelte) so it no longer
+       occupies a grid row; the sidebar and main view fill the single row. */
+    grid-template-rows: 1fr;
     min-height: 100vh;
   }
 
   .main-view {
     grid-column: 2;
     grid-row: 1;
-    padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 2rem;
+    /* The bottom padding equals the fixed player's height so the visitor can
+       scroll the last song fully above the player, never hidden behind it.
+       A little extra keeps the last row clear of the player's top edge. */
+    padding: 1.5rem clamp(1rem, 4vw, 2.5rem) calc(var(--player-height) + 1rem);
     overflow-x: hidden;
   }
 
@@ -132,6 +137,9 @@
   @media (max-width: 720px) {
     .layout {
       grid-template-columns: 1fr;
+      /* On mobile the player wraps (flex-wrap) and stacks its controls full
+         width, so it is taller; raise the reserved height to match. */
+      --player-height: 280px;
     }
 
     .main-view {

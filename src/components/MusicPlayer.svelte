@@ -412,9 +412,19 @@
 </footer>
 
 <style>
+  /* Fixed to the bottom of the window so it is ALWAYS visible, in every
+     playlist and on home, with no scrolling. z-index keeps it above the list
+     and the solid --player-bg stops the list showing through. Its min-height
+     matches --player-height, the same value the content uses to reserve its
+     bottom padding, so the two cannot drift apart. */
   .player {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    box-sizing: border-box;
+    min-height: var(--player-height);
     display: flex;
     align-items: center;
     justify-content: space-between;
