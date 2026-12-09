@@ -95,7 +95,9 @@ function isTrusted(channel) {
 async function resolveVideoId(title, artist) {
   const q = encodeURIComponent(`${title} ${artist}`);
   const html = await fetchText(`https://www.youtube.com/results?search_query=${q}`, {
-    headers: { Referer: REFERER, "Accept-Language": "es" },
+    // La cookie de consentimiento evita la página intersticial "Before you
+    // continue", que a veces reemplaza los resultados y deja la búsqueda vacía.
+    headers: { Referer: REFERER, "Accept-Language": "es", Cookie: "SOCS=CAI; CONSENT=YES+1" },
   });
   const candidates = parseCandidates(html).slice(0, 8);
   if (candidates.length === 0) return { videoId: null, channel: null };
